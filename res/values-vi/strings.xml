@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 BlissLabs
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources>
+
+    <string name="app_name">x86 Platform Settings</string>
+    <string name="app_summary">Tinh chỉnh đồ họa, đầu vào và phương tiện cho phần cứng x86</string>
+
+    <!-- Menu chính -->
+    <string name="category_platform">Nền tảng</string>
+    <string name="category_about">Giới thiệu</string>
+
+    <string name="menu_graphics_title">Đồ họa</string>
+    <string name="menu_graphics_summary">Lớp phủ hiệu năng và tùy chọn driver GPU</string>
+    <string name="menu_inputs_title">Đầu vào</string>
+    <string name="menu_inputs_summary">Mô phỏng con trỏ và điều khiển thiết bị đầu vào</string>
+    <string name="menu_media_title">Phương tiện</string>
+    <string name="menu_media_summary">Tinh chỉnh bộ giải mã video và âm thanh</string>
+
+    <!-- Menu danh mục -->
+    <string name="graphics_overlays_title">Lớp phủ hiệu năng</string>
+    <string name="menu_gallium_hud_title">GalliumHUD</string>
+    <string name="menu_gallium_hud_summary">Lớp phủ hiệu năng OpenGL ES tích hợp sẵn trong Mesa</string>
+
+    <string name="media_codecs_title">Bộ giải mã</string>
+    <string name="menu_c2_ffmpeg_title">c2.ffmpeg</string>
+    <string name="menu_c2_ffmpeg_summary">Tinh chỉnh bộ giải mã FFmpeg Codec2 và tăng tốc VA-API</string>
+
+    <!-- Dùng chung -->
+    <string name="action_reset">Đặt lại</string>
+
+    <!-- Giới thiệu -->
+    <string name="about_what">x86 Platform Settings gom các tùy chọn dành riêng cho phần cứng mà bản x86 của BlissOS cung cấp.</string>
+    <string name="about_who">Đây là một dự án mã nguồn mở của BlissLabs (https://blisslabs.org), được phát hành và bảo vệ theo giấy phép Apache 2.0.</string>
+    <string name="about_copyright">Bản quyền © 2026 BlissLabs. Bảo lưu mọi quyền.</string>
+
+    <!-- ============================================================ Đồ họa -->
+    <string name="hud_intro_title">GalliumHUD</string>
+    <string name="hud_intro_summary">Mesa có thể vẽ lớp phủ hiệu năng trực tiếp lên các ứng dụng OpenGL ES: khung hình/giây, thời gian khung hình, tải CPU và các bộ đếm bên dưới. Vì được tích hợp thẳng vào driver, số liệu được đo ngay trong tiến trình đang vẽ mà không cần công cụ đo ngoài.\n\nChọn từng ứng dụng cụ thể bên dưới để chỉ hiện lớp phủ trong các ứng dụng đó, hoặc bật Áp dụng cho mọi ứng dụng để dùng trên toàn hệ thống. Hãy ép dừng rồi mở lại ứng dụng sau khi đổi cài đặt; các ngữ cảnh OpenGL ES đã tạo trước đó vẫn giữ cấu hình cũ.\n\nKhi bật lớp phủ, Mesa không thể theo dõi buffer age chính xác, có thể gây nhấp nháy hoặc lỗi hiển thị ở một số ứng dụng. Hãy tắt đi nếu gặp hiện tượng này.</string>
+
+    <string name="hud_target_title">Ứng dụng mục tiêu</string>
+    <string name="hud_enabled_title">Bật GalliumHUD</string>
+    <string name="hud_enabled_summary">Vẽ lớp phủ trong các ứng dụng OpenGL ES phù hợp</string>
+    <string name="hud_global_title">Áp dụng cho mọi ứng dụng</string>
+    <string name="hud_global_summary">Hiện lớp phủ trong mọi ứng dụng OpenGL ES và giao diện hệ thống thay vì chỉ các ứng dụng đã chọn</string>
+    <string name="hud_target_apps_title">Chọn ứng dụng mục tiêu</string>
+    <string name="hud_target_apps_not_set">Chưa chọn</string>
+    <string name="hud_target_apps_loading">Đang tải danh sách ứng dụng…</string>
+    <string name="hud_target_apps_global_summary">Tắt khi đang bật Áp dụng cho mọi ứng dụng</string>
+    <plurals name="hud_apps_selected">
+        <item quantity="other">Đã chọn %1$d ứng dụng</item>
+    </plurals>
+
+    <string name="hud_daemon_title">Cấu hình tiến trình nền</string>
+    <string name="hud_daemon_enable_title">Bật Mesa Overlay Daemon</string>
+    <string name="hud_daemon_enable_summary">Cần thiết cho chỉ số tải CPU (dùng chung với Mesa Overlay)</string>
+    <string name="hud_daemon_status_title">Trạng thái tiến trình nền</string>
+    <string name="daemon_status_running">Đang chạy</string>
+    <string name="daemon_status_restarting">Đang khởi động lại</string>
+    <string name="daemon_status_stopped">Đã dừng</string>
+    <string name="daemon_status_unknown">Không rõ</string>
+    <string name="hud_daemon_disable_cpu_warning">Hãy tắt chỉ số tải CPU hoặc GalliumHUD trước khi dừng tiến trình nền</string>
+    <string name="hud_daemon_starting_for_cpu">Đang khởi động Mesa Overlay Daemon cho chỉ số tải CPU…</string>
+
+    <string name="hud_counters_title">Bộ đếm</string>
+
+    <string name="hud_metrics_title">Chỉ số</string>
+    <string name="hud_metrics_summary">Chọn các bộ đếm cần hiển thị</string>
+
+    <string name="hud_layout_title">Bố cục biểu đồ</string>
+
+    <string name="hud_status_title">Cấu hình hiện tại</string>
+    <string name="hud_status_off">Đang tắt. GALLIUM_HUD chưa được đặt.</string>
+    <string name="hud_status_no_metrics">Đã bật nhưng chưa chọn chỉ số nào. GALLIUM_HUD chưa được đặt.</string>
+    <string name="hud_status_no_apps">Đã bật nhưng chưa chọn ứng dụng mục tiêu. Hãy chọn ứng dụng ở trên hoặc bật Áp dụng cho mọi ứng dụng.</string>
+    <string name="hud_status_on_global">Đang bật cho mọi ứng dụng.\nGALLIUM_HUD=%1$s</string>
+    <plurals name="hud_status_on_apps">
+        <item quantity="other">Đang bật cho %1$d ứng dụng.\nGALLIUM_HUD=%2$s</item>
+    </plurals>
+
+    <string name="hud_period_title">Chu kỳ cập nhật</string>
+    <string name="hud_period_summary">Tần suất vẽ lại biểu đồ</string>
+
+    <string name="hud_appearance_title">Hiển thị</string>
+    <string name="hud_visible_title">Hiển thị HUD</string>
+    <string name="hud_visible_summary">Lớp phủ có được vẽ hay không</string>
+
+    <string name="hud_opacity_title">Độ mờ nền</string>
+    <string name="hud_opacity_summary">Độ trong suốt của nền theo phần trăm</string>
+
+    <string name="hud_scale_title">Cỡ chữ</string>
+    <string name="hud_scale_summary">Hệ số phóng theo số nguyên, dành cho màn hình mật độ cao</string>
+
+    <string name="hud_rotation_title">Xoay</string>
+    <string name="hud_rotation_summary">Xoay lớp phủ. Mesa chỉ chấp nhận bội số của 90°.</string>
+
+    <string name="hud_vulkan_title">Vulkan</string>
+    <string name="hud_vulkan_summary">Các tùy chọn này chỉ có tác dụng với ứng dụng OpenGL ES. GalliumHUD thuộc về driver Gallium và không có phiên bản tương ứng cho Vulkan. Để có cùng số đo trên game Vulkan, hãy dùng lớp Mesa Overlay: tìm Mesa Overlay trong Tùy chọn nhà phát triển.</string>
+
+    <!-- Vị trí và kích thước bảng. Tất cả đều tùy chọn; xem HudConfig.build(). -->
+    <string name="hud_pane_title">Vị trí và kích thước bảng</string>
+    <string name="hud_pane_summary">Nếu để trống, Mesa sẽ đặt lớp phủ ở góc trên bên trái với kích thước hợp với màn hình của bạn. Chỉ điền vào khi bạn muốn di chuyển hoặc đổi kích thước, và xóa một ô để trả quyền quyết định đó lại cho Mesa. Các tùy chọn chiều rộng, chiều cao và trục Y áp dụng cho bố cục biểu đồ.\n\nMột bảng được vẽ ra ngoài vùng nhìn thấy trông y hệt như không có lớp phủ, nên hãy kiểm tra chỗ này trước nếu bạn đã bật mà không thấy gì.</string>
+    <string name="hud_x_title">Vị trí ngang</string>
+    <string name="hud_x_summary">Số pixel tính từ mép trái. Mesa dùng 10</string>
+    <string name="hud_y_title">Vị trí dọc</string>
+    <string name="hud_y_summary">Số pixel tính từ mép trên. Mesa dùng 10</string>
+    <string name="hud_width_title">Chiều rộng</string>
+    <string name="hud_width_summary">Chiều rộng bảng tính bằng pixel. Mesa dùng 251, và không bao giờ nhỏ hơn 80</string>
+    <string name="hud_height_title">Chiều cao</string>
+    <string name="hud_height_summary">Chiều cao bảng tính bằng pixel. Mesa dùng 100, và không bao giờ nhỏ hơn 50</string>
+    <string name="hud_ceiling_title">Giá trị lớn nhất trục Y</string>
+    <string name="hud_ceiling_summary">Để ở 0 để biểu đồ tự co giãn. Giá trị khác sẽ cố định đỉnh của thang đo, hữu ích khi bạn muốn so sánh hai lần chạy với cùng một thang đo</string>
+    <string name="hud_dynamic_title">Tự co giãn</string>
+    <string name="hud_dynamic_summary">Để biểu đồ tự chọn giá trị lớn nhất cho trục Y thay vì dùng một giá trị cố định</string>
+    <string name="hud_pane_clear_title">Để Mesa đặt bảng</string>
+    <string name="hud_pane_clear_summary">Xóa cả sáu ô và trở về vị trí cùng kích thước mặc định</string>
+    <string name="hud_pane_px_custom">%1$d px (Mặc định Mesa: %2$d)</string>
+    <string name="hud_ceiling_custom">Cố định ở %1$d</string>
+    <string name="hud_pane_invalid">Nhập một số nguyên không âm</string>
+
+    <string name="hud_reset_category_title">Đặt lại</string>
+    <string name="hud_reset_summary">Khôi phục mọi tùy chọn GalliumHUD về mặc định</string>
+    <string name="hud_reset_title">Đặt lại GalliumHUD?</string>
+    <string name="hud_reset_message">Thao tác này xóa các tùy chọn GALLIUM_HUD, danh sách ứng dụng mục tiêu và khôi phục giá trị mặc định.</string>
+    <string name="hud_reset_done">Đã đặt lại tùy chọn GalliumHUD</string>
+
+    <!-- =========================================================== Đầu vào -->
+    <string name="inputs_devices_title">Thiết bị đầu vào</string>
+    <string name="inputs_open_inputctl_title">Mở Inputctl</string>
+    <string name="inputs_open_inputctl_summary">Chặn, bỏ chặn và tự động hóa thiết bị đầu vào</string>
+    <string name="inputctl_not_installed">Inputctl chưa được cài đặt trên bản dựng này</string>
+
+    <string name="inputs_pointer_title">Con trỏ</string>
+    <string name="inputs_force_click_title">Buộc nhấp chuột thành chạm</string>
+    <string name="inputs_force_click_summary">Báo cáo chuột như một màn hình cảm ứng, để các ứng dụng chỉ lắng nghe sự kiện chạm phản hồi với cú nhấp</string>
+
+    <!-- ========================================================== Phương tiện -->
+    <string name="media_intro_title">c2.ffmpeg</string>
+    <string name="media_intro_summary">Các tùy chọn này tinh chỉnh bộ giải mã c2.ffmpeg, và đó là bộ giải mã nên dùng trên bản dựng này. Hãy tìm c2.ffmpeg.h264.decoder và các bộ giải mã anh em của nó, chứ đừng tìm OMX.ffmpeg.\n\nc2.ffmpeg phục vụ cả hai phần của việc giải mã. Nó là một bộ giải mã phần mềm, đồng thời cũng có thể dùng VA-API để giao phần nặng cho GPU khi có đường phần cứng, nên đáng để bật tăng tốc phần cứng thay vì mặc định rằng chỉ những bộ giải mã mang tên GPU mới được tăng tốc.</string>
+
+    <string name="media_acceleration_title">Tăng tốc</string>
+    <string name="media_hwaccel_title">Tăng tốc phần cứng</string>
+    <string name="media_hwaccel_summary">Dùng GPU để giải mã video khi có đường giải mã phần cứng. Khi bật, việc giải mã bị giới hạn còn một luồng.</string>
+
+    <string name="media_drm_prime_title">Đầu ra không sao chép</string>
+    <string name="media_drm_prime_summary">Chuyển bề mặt đã giải mã cho framework dưới dạng bộ đệm DRM PRIME thay vì sao chép vào bộ nhớ thường. Tắt tùy chọn này sẽ tải từng khung hình xuống bộ nhớ.</string>
+
+    <string name="media_pixel_format_title">Định dạng pixel đầu ra</string>
+
+    <string name="media_threads_title">Luồng</string>
+    <string name="media_threads_pref_title">Số luồng giải mã</string>
+    <string name="media_fast_title">Giải mã nhanh</string>
+    <string name="media_fast_summary">Bỏ qua một phần kiểm tra lỗi của bộ giải mã để lấy tốc độ, đánh đổi bằng việc chấp nhận luồng bị hỏng. Hữu ích với video bị hỏng.</string>
+
+    <string name="media_deinterlace_title">Khử xen kẽ</string>
+    <string name="media_deinterlace_pref_title">Chế độ khử xen kẽ</string>
+    <string name="media_vaapi_deinterlace_title">Chế độ khử xen kẽ phần cứng</string>
+
+    <string name="media_priority_title">Độ ưu tiên bộ giải mã</string>
+    <string name="media_rank_title">Thứ hạng codec</string>
+    <string name="media_rank_audio_title">Thứ hạng âm thanh</string>
+    <string name="media_rank_video_title">Thứ hạng hình ảnh</string>
+    <string name="media_rank_hint">Thứ hạng quyết định bộ giải mã nào Android chọn khi có nhiều bộ có thể xử lý luồng, và số nhỏ hơn sẽ thắng. Trên bản dựng này, c2.ffmpeg vốn đã vượt các thành phần OMX.ffmpeg.* cũ, nên thông thường bạn không cần đụng tới đây. Tùy chọn này dành cho việc ép một bộ giải mã cụ thể, hoặc loại c2.ffmpeg khỏi danh sách lựa chọn hoàn toàn bằng cách chọn Tắt.\n\nDanh sách được lưu đệm lần đầu mediaserver liệt kê codec, nên thay đổi chỉ có hiệu lực sau khi khởi động lại mediaserver. Hãy dùng nút khởi động lại bên dưới.</string>
+
+    <string name="media_log_title">Ghi nhật ký</string>
+    <string name="media_loglevel_title">Mức ghi nhật ký FFmpeg</string>
+    <string name="media_restart_title">Khởi động lại mediaserver</string>
+    <string name="media_restart_summary">Khởi động lại mediaserver để thứ hạng codec mới có hiệu lực. Mọi tùy chọn khác trên trang này áp dụng ở luồng phát tiếp theo</string>
+    <string name="media_restart_hint">Thay đổi thứ hạng codec chỉ có hiệu lực sau khi khởi động lại mediaserver. Nhấn Khởi động lại mediaserver bên dưới.</string>
+    <string name="media_restart_done">Đang khởi động lại mediaserver</string>
+    <string name="media_restart_failed">Không thể khởi động lại mediaserver</string>
+
+    <string name="media_reset_category_title">Đặt lại</string>
+    <string name="media_reset_summary">Khôi phục mọi tùy chọn phương tiện về mặc định</string>
+    <string name="media_reset_title">Đặt lại tùy chọn phương tiện?</string>
+    <string name="media_reset_message">Thao tác này xóa các tùy chọn c2.ffmpeg và khôi phục giá trị mặc định.</string>
+    <string name="media_reset_done">Đã đặt lại tùy chọn phương tiện</string>
+
+</resources>

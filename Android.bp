@@ -1,0 +1,67 @@
+//
+// Copyright (C) 2026 BlissLabs
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+
+android_app {
+    name: "X86PlatformSettings",
+    manifest: "AndroidManifest.xml",
+
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+
+    // Compiles against the full, unversioned platform API, which is what
+    // android.os.SystemProperties needs.
+    //
+    // This app deliberately lives on system_ext rather than vendor, even
+    // though it drives vendor.* properties. ModuleBase.RequiresStableAPIs()
+    // returns true for any vendor module, excluding SdkPrivate (@hide APIs).
+    // Property writability is decided by the SELinux property_contexts label,
+    // not by the APK partition.
+    platform_apis: true,
+    privileged: true,
+    certificate: "platform",
+
+    system_ext_specific: true,
+
+    required: [
+        "privapp_permissions_x86platformsettings",
+        "init.x86_platform.rc",
+    ],
+
+    static_libs: [
+        "androidx.appcompat_appcompat",
+        "androidx.preference_preference",
+    ],
+
+    optimize: {
+        enabled: false,
+    },
+}
+
+prebuilt_etc {
+    name: "privapp_permissions_x86platformsettings",
+    system_ext_specific: true,
+    sub_dir: "permissions",
+    src: "permissions/privapp-permissions-x86platformsettings.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "init.x86_platform.rc",
+    system_ext_specific: true,
+    sub_dir: "init",
+    src: "init.x86_platform.rc",
+    filename_from_src: true,
+}

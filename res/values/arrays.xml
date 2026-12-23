@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 BlissLabs
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources>
+
+    <!--
+        Rotation is restricted to multiples of 90 because Mesa forces any other
+        value back to 0 and logs a warning.
+    -->
+    <string-array name="hud_rotation_entries">
+        <item>No rotation</item>
+        <item>90°</item>
+        <item>180°</item>
+        <item>270°</item>
+    </string-array>
+
+    <string-array name="hud_rotation_values" translatable="false">
+        <item>0</item>
+        <item>90</item>
+        <item>180</item>
+        <item>270</item>
+    </string-array>
+
+    <!-- Deinterlace policy read by getDeinterlaceMode() in stagefright-plugins. -->
+    <string-array name="media_deinterlace_entries">
+        <item>Automatic</item>
+        <item>Software</item>
+        <item>Off</item>
+    </string-array>
+
+    <string-array name="media_deinterlace_values" translatable="false">
+        <item>auto</item>
+        <item>software</item>
+        <item>none</item>
+    </string-array>
+
+    <!--
+        Mode argument for FFmpeg's deinterlace_vaapi filter
+        (external/ffmpeg/libavfilter/vf_deinterlace_vaapi.c). Only consulted
+        when hardware acceleration is on and the frame is a VA-API surface.
+    -->
+    <string-array name="media_vaapi_deinterlace_entries">
+        <item>Automatic (driver best)</item>
+        <item>Bob</item>
+        <item>Weave</item>
+        <item>Motion adaptive</item>
+        <item>Motion compensated</item>
+    </string-array>
+
+    <string-array name="media_vaapi_deinterlace_values" translatable="false">
+        <item>default</item>
+        <item>bob</item>
+        <item>weave</item>
+        <item>motion_adaptive</item>
+        <item>motion_compensated</item>
+    </string-array>
+
+    <!-- Output pixel format read by C2FFMPEGVideoUtils.cpp. -->
+    <string-array name="media_pixel_format_entries">
+        <item>YUV 4:2:0 (default)</item>
+        <item>RGB 565</item>
+        <item>RGBX 8888</item>
+        <item>BGRA 8888</item>
+    </string-array>
+
+    <string-array name="media_pixel_format_values" translatable="false">
+        <item>YUV_420</item>
+        <item>RGB_565</item>
+        <item>RGBX_8888</item>
+        <item>BGRA_8888</item>
+    </string-array>
+
+    <!--
+        Codec2 component rank. Lower wins: components are sorted ascending on
+        rank and the first match is used.
+    -->
+    <string-array name="media_rank_entries">
+        <item>Prefer c2.ffmpeg</item>
+        <item>Prefer built-in decoders</item>
+        <item>Disabled</item>
+    </string-array>
+
+    <string-array name="media_rank_values" translatable="false">
+        <item>0</item>
+        <item>1024</item>
+        <item>4294967295</item>
+    </string-array>
+
+    <!-- AV_LOG levels, quietest first, as parsed by parseLogLevel(). -->
+    <string-array name="media_loglevel_entries">
+        <item>Quiet</item>
+        <item>Panic</item>
+        <item>Fatal</item>
+        <item>Error</item>
+        <item>Warning</item>
+        <item>Info (default)</item>
+        <item>Verbose</item>
+        <item>Debug</item>
+        <item>Trace</item>
+    </string-array>
+
+    <string-array name="media_loglevel_values" translatable="false">
+        <item>quiet</item>
+        <item>panic</item>
+        <item>fatal</item>
+        <item>error</item>
+        <item>warning</item>
+        <item>info</item>
+        <item>verbose</item>
+        <item>debug</item>
+        <item>trace</item>
+    </string-array>
+
+</resources>

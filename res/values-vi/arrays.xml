@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 BlissLabs
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources>
+
+    <string-array name="hud_rotation_entries">
+        <item>Không xoay</item>
+        <item>90°</item>
+        <item>180°</item>
+        <item>270°</item>
+    </string-array>
+
+    <string-array name="media_deinterlace_entries">
+        <item>Tự động</item>
+        <item>Phần mềm</item>
+        <item>Tắt</item>
+    </string-array>
+
+    <string-array name="media_vaapi_deinterlace_entries">
+        <item>Tự động (tốt nhất của driver)</item>
+        <item>Bob</item>
+        <item>Weave</item>
+        <item>Thích ứng chuyển động</item>
+        <item>Bù chuyển động</item>
+    </string-array>
+
+    <string-array name="media_pixel_format_entries">
+        <item>YUV 4:2:0 (mặc định)</item>
+        <item>RGB 565</item>
+        <item>RGBX 8888</item>
+        <item>BGRA 8888</item>
+    </string-array>
+
+    <string-array name="media_rank_entries">
+        <item>Ưu tiên c2.ffmpeg</item>
+        <item>Ưu tiên bộ giải mã tích hợp</item>
+        <item>Tắt</item>
+    </string-array>
+
+    <string-array name="media_loglevel_entries">
+        <item>Im lặng</item>
+        <item>Hoảng loạn (Panic)</item>
+        <item>Nghiêm trọng (Fatal)</item>
+        <item>Lỗi (Error)</item>
+        <item>Cảnh báo (Warning)</item>
+        <item>Thông tin (mặc định)</item>
+        <item>Chi tiết (Verbose)</item>
+        <item>Gỡ lỗi (Debug)</item>
+        <item>Truy vết (Trace)</item>
+    </string-array>
+
+</resources>

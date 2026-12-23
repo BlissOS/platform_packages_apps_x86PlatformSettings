@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 BlissLabs
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources>
+
+    <string-array name="hud_metric_entries">
+        <item>Khung hình/giây (FPS)</item>
+        <item>Thời gian khung hình</item>
+        <item>Tải CPU</item>
+        <item>Độ bận luồng API</item>
+        <item>Độ bận luồng chính</item>
+        <item>Mẫu đã qua (Samples passed)</item>
+        <item>Hình cơ bản được tạo</item>
+        <item>Tên thiết bị</item>
+    </string-array>
+
+    <string-array name="hud_layout_entries">
+        <item>Biểu đồ riêng biệt (xếp dọc)</item>
+        <item>Gộp chung một biểu đồ</item>
+        <item>Chỉ hiện chữ gọn</item>
+    </string-array>
+
+    <string-array name="hud_period_entries">
+        <item>250 ms</item>
+        <item>500 ms (mặc định)</item>
+        <item>1 giây</item>
+        <item>2 giây</item>
+        <item>5 giây</item>
+    </string-array>
+
+    <string-array name="media_threads_entries">
+        <item>Tự động</item>
+        <item>1 luồng</item>
+        <item>2 luồng</item>
+        <item>4 luồng</item>
+        <item>8 luồng</item>
+        <item>16 luồng</item>
+    </string-array>
+
+</resources>

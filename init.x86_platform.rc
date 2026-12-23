@@ -1,0 +1,72 @@
+# x86 Platform Settings
+#
+# Mirrors the app's durable choices (persist.vendor.x86.*) into the live
+# properties the platform actually reads, so that a change made from adb or a
+# terminal emulator takes effect straight away and stored scalar overrides are
+# mirrored early during boot.
+#
+# Installed to /system_ext/etc/init/init.x86_platform.rc so init loads it
+# automatically at boot.
+#
+# This is a mirror, not a second source of truth. Each trigger copies one stored
+# value onto one live property, matching PropStore.mirror().
+#
+# Several HUD keys are deliberately absent because init cannot reproduce the
+# app's formatting, per-app targeting, or gating logic:
+#
+#   persist.vendor.x86.hud_enabled   gates GalliumHUD and clears GALLIUM_HUD /
+#                                    GALLIUM_HUD_APP when turned off
+#   persist.vendor.x86.hud_global    switches between per-app targeting and
+#                                    device-wide overlay
+#   persist.vendor.x86.hud_metrics   assembled into GALLIUM_HUD together with
+#   persist.vendor.x86.hud_layout    graph layout, pane geometry, and chunking
+#   persist.vendor.x86.hud_period    stored in milliseconds and converted to
+#                                    seconds for GALLIUM_HUD_PERIOD
+#
+# BootReceiver replays HudConfig.apply(context) and MediaConfig.apply() at boot.
+
+on property:persist.vendor.x86.ff_threads=*
+    setprop vendor.ffmpeg-codec2.threads ${persist.vendor.x86.ff_threads}
+
+on property:persist.vendor.x86.ff_fast=*
+    setprop vendor.ffmpeg-codec2.fast ${persist.vendor.x86.ff_fast}
+
+on property:persist.vendor.x86.ff_hwaccel=*
+    setprop media.sf.hwaccel ${persist.vendor.x86.ff_hwaccel}
+
+on property:persist.vendor.x86.ff_drm=*
+    setprop vendor.ffmpeg-codec2.hwaccel.drm ${persist.vendor.x86.ff_drm}
+
+on property:persist.vendor.x86.ff_deint=*
+    setprop vendor.ffmpeg-codec2.deinterlace ${persist.vendor.x86.ff_deint}
+
+on property:persist.vendor.x86.ff_vadeint=*
+    setprop vendor.ffmpeg-codec2.deinterlace.vaapi ${persist.vendor.x86.ff_vadeint}
+
+on property:persist.vendor.x86.ff_rank=*
+    setprop vendor.ffmpeg-codec2.rank ${persist.vendor.x86.ff_rank}
+
+on property:persist.vendor.x86.ff_rank_a=*
+    setprop vendor.ffmpeg-codec2.rank.audio ${persist.vendor.x86.ff_rank_a}
+
+on property:persist.vendor.x86.ff_rank_v=*
+    setprop vendor.ffmpeg-codec2.rank.video ${persist.vendor.x86.ff_rank_v}
+
+on property:persist.vendor.x86.ff_loglevel=*
+    setprop vendor.ffmpeg.loglevel ${persist.vendor.x86.ff_loglevel}
+
+on property:persist.vendor.x86.ff_pixfmt=*
+    setprop vendor.ffmpeg-codec2.pixel_format ${persist.vendor.x86.ff_pixfmt}
+
+# Scalar GalliumHUD appearance options.
+on property:persist.vendor.x86.hud_visible=*
+    setprop vendor.mesa.gallium.hud.visible ${persist.vendor.x86.hud_visible}
+
+on property:persist.vendor.x86.hud_opacity=*
+    setprop vendor.mesa.gallium.hud.opacity ${persist.vendor.x86.hud_opacity}
+
+on property:persist.vendor.x86.hud_scale=*
+    setprop vendor.mesa.gallium.hud.scale ${persist.vendor.x86.hud_scale}
+
+on property:persist.vendor.x86.hud_rotation=*
+    setprop vendor.mesa.gallium.hud.rotation ${persist.vendor.x86.hud_rotation}

@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 BlissLabs
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        android:key="hud_intro_category"
+        android:title="@string/hud_intro_title">
+
+        <Preference
+            android:key="hud_intro"
+            android:summary="@string/hud_intro_summary"
+            android:persistent="false"
+            android:selectable="false"
+            android:icon="@drawable/ic_info" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="hud_target_category"
+        android:title="@string/hud_target_title">
+
+        <SwitchPreference
+            android:key="hud_enabled"
+            android:title="@string/hud_enabled_title"
+            android:summary="@string/hud_enabled_summary"
+            android:defaultValue="false"
+            android:persistent="false"
+            android:icon="@drawable/ic_hud" />
+
+        <SwitchPreference
+            android:key="hud_global"
+            android:title="@string/hud_global_title"
+            android:summary="@string/hud_global_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+        <MultiSelectListPreference
+            android:key="hud_target_apps"
+            android:title="@string/hud_target_apps_title"
+            android:dialogTitle="@string/hud_target_apps_title"
+            android:summary="@string/hud_target_apps_not_set"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="hud_daemon_category"
+        android:title="@string/hud_daemon_title">
+
+        <SwitchPreference
+            android:key="enable_daemon"
+            android:title="@string/hud_daemon_enable_title"
+            android:summary="@string/hud_daemon_enable_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+        <Preference
+            android:key="daemon_status"
+            android:title="@string/hud_daemon_status_title"
+            android:summary="@string/daemon_status_unknown"
+            android:persistent="false"
+            android:selectable="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="hud_counters_category"
+        android:title="@string/hud_counters_title">
+
+        <MultiSelectListPreference
+            android:key="hud_metrics"
+            android:title="@string/hud_metrics_title"
+            android:summary="@string/hud_metrics_summary"
+            android:entries="@array/hud_metric_entries"
+            android:entryValues="@array/hud_metric_values"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="hud_layout"
+            android:title="@string/hud_layout_title"
+            android:summary="%s"
+            android:entries="@array/hud_layout_entries"
+            android:entryValues="@array/hud_layout_values"
+            android:defaultValue="split"
+            android:persistent="false" />
+
+        <Preference
+            android:key="hud_status"
+            android:title="@string/hud_status_title"
+            android:persistent="false"
+            android:selectable="false" />
+
+        <ListPreference
+            android:key="hud_period"
+            android:title="@string/hud_period_title"
+            android:summary="%s"
+            android:entries="@array/hud_period_entries"
+            android:entryValues="@array/hud_period_values"
+            android:defaultValue="500"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="hud_appearance_category"
+        android:title="@string/hud_appearance_title">
+
+        <SwitchPreference
+            android:key="hud_visible"
+            android:title="@string/hud_visible_title"
+            android:summary="@string/hud_visible_summary"
+            android:defaultValue="true"
+            android:persistent="false" />
+
+        <SeekBarPreference
+            android:key="hud_opacity"
+            android:title="@string/hud_opacity_title"
+            android:summary="@string/hud_opacity_summary"
+            android:defaultValue="66"
+            android:max="100"
+            android:persistent="false"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:seekBarIncrement="5" />
+
+        <SeekBarPreference
+            android:key="hud_scale"
+            android:title="@string/hud_scale_title"
+            android:summary="@string/hud_scale_summary"
+            android:defaultValue="1"
+            android:max="4"
+            android:persistent="false"
+            app:min="1"
+            app:showSeekBarValue="true"
+            app:seekBarIncrement="1" />
+
+        <ListPreference
+            android:key="hud_rotation"
+            android:title="@string/hud_rotation_title"
+            android:summary="%s"
+            android:entries="@array/hud_rotation_entries"
+            android:entryValues="@array/hud_rotation_values"
+            android:defaultValue="0"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="hud_pane_category"
+        android:title="@string/hud_pane_title">
+
+        <Preference
+            android:key="hud_pane_hint"
+            android:summary="@string/hud_pane_summary"
+            android:persistent="false"
+            android:selectable="false"
+            android:icon="@drawable/ic_info" />
+
+        <EditTextPreference
+            android:key="hud_x"
+            android:title="@string/hud_x_title"
+            android:summary="@string/hud_x_summary"
+            android:defaultValue="10"
+            android:persistent="false" />
+
+        <EditTextPreference
+            android:key="hud_y"
+            android:title="@string/hud_y_title"
+            android:summary="@string/hud_y_summary"
+            android:defaultValue="10"
+            android:persistent="false" />
+
+        <EditTextPreference
+            android:key="hud_width"
+            android:title="@string/hud_width_title"
+            android:summary="@string/hud_width_summary"
+            android:defaultValue="251"
+            android:persistent="false" />
+
+        <EditTextPreference
+            android:key="hud_height"
+            android:title="@string/hud_height_title"
+            android:summary="@string/hud_height_summary"
+            android:defaultValue="100"
+            android:persistent="false" />
+
+        <EditTextPreference
+            android:key="hud_ceiling"
+            android:title="@string/hud_ceiling_title"
+            android:summary="@string/hud_ceiling_summary"
+            android:defaultValue="0"
+            android:persistent="false" />
+
+        <SwitchPreference
+            android:key="hud_dyn"
+            android:title="@string/hud_dynamic_title"
+            android:summary="@string/hud_dynamic_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+        <Preference
+            android:key="hud_pane_clear"
+            android:title="@string/hud_pane_clear_title"
+            android:summary="@string/hud_pane_clear_summary"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="hud_vulkan_category"
+        android:title="@string/hud_vulkan_title">
+
+        <Preference
+            android:key="hud_vulkan_hint"
+            android:summary="@string/hud_vulkan_summary"
+            android:persistent="false"
+            android:selectable="false"
+            android:icon="@drawable/ic_info" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="hud_reset_category"
+        android:title="@string/hud_reset_category_title">
+
+        <Preference
+            android:key="hud_reset"
+            android:title="@string/action_reset"
+            android:summary="@string/hud_reset_summary"
+            android:persistent="false"
+            android:icon="@drawable/ic_reset" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

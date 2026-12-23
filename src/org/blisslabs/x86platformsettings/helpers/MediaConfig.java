@@ -1,0 +1,193 @@
+/*
+ * Copyright (C) 2026 BlissLabs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package org.blisslabs.x86platformsettings.helpers;
+
+import android.text.TextUtils;
+
+/**
+ * Maps stored media choices onto the properties read by
+ * {@code external/stagefright-plugins}, and resolves effective display values
+ * following the HAL's own fallback chain (user override -> live property ->
+ * legacy {@code init.sh} property -> compiled-in default).
+ *
+ * <p>Apply cadence:
+ * <ul>
+ *   <li>Thread count, fast mode, DRM-PRIME output, deinterlacing, pixel format,
+ *       hardware acceleration, and FFmpeg log level are read when a codec
+ *       component is created or opened, so they apply on the next stream.</li>
+ *   <li>Component ranks are listed once and cached in {@code mediaserver}
+ *       ({@code MediaCodecList} / {@code Codec2Client}), so changing a rank
+ *       requires restarting {@code service media} ({@code mediaserver}).</li>
+ * </ul>
+ */
+public final class MediaConfig {
+
+    /** Thread count sentinel meaning "let FFmpeg choose automatically". */
+    public static final int THREADS_AUTO = 0;
+
+    private MediaConfig() {
+    }
+
+    /**
+     * Pushes the c2.ffmpeg properties the user explicitly set into the live
+     * properties. Untouched keys are never published.
+     */
+    public static void apply() {
+        PropStore.mirror(PropStore.FF_THREADS, LiveProps.FF_THREADS);
+        PropStore.mirror(PropStore.FF_FAST, LiveProps.FF_FAST);
+        PropStore.mirror(PropStore.FF_DRM_PRIME, LiveProps.FF_DRM_PRIME);
+        PropStore.mirror(PropStore.FF_DEINTERLACE, LiveProps.FF_DEINTERLACE);
+        PropStore.mirror(PropStore.FF_VAAPI_DEINTERLACE, LiveProps.FF_VAAPI_DEINTERLACE);
+        PropStore.mirror(PropStore.FF_HWACCEL, LiveProps.FF_HWACCEL);
+        PropStore.mirror(PropStore.FF_LOGLEVEL, LiveProps.FF_LOGLEVEL);
+        PropStore.mirror(PropStore.FF_PIXEL_FORMAT, LiveProps.FF_PIXEL_FORMAT);
+
+        applyRanks();
+    }
+
+    /**
+     * Republishes rank overrides. {@code service.cpp} falls back from
+     * {@code .rank.audio} / {@code .rank.video} to {@code .rank}, so leaving
+     * unset per-media keys absent preserves inheritance.
+     */
+    private static void applyRanks() {
+        PropStore.mirror(PropStore.FF_RANK, LiveProps.FF_RANK);
+        PropStore.mirror(PropStore.FF_RANK_AUDIO, LiveProps.FF_RANK_AUDIO);
+        PropStore.mirror(PropStore.FF_RANK_VIDEO, LiveProps.FF_RANK_VIDEO);
+    }
+
+    // ---- Effective display readers (stored -> live -> legacy -> default) ----
+
+    public static boolean effectiveHwaccel() {
+        String raw = firstNonEmpty(PropStore.FF_HWACCEL, LiveProps.FF_HWACCEL, null);
+        return PropStore.parseBoolean(raw, LiveProps.DEFAULT_HWACCEL);
+    }
+
+    public static boolean effectiveDrmPrime() {
+        String raw = firstNonEmpty(
+                PropStore.FF_DRM_PRIME, LiveProps.FF_DRM_PRIME, LiveProps.FF_LEGACY_DRM_PRIME);
+        return PropStore.parseBoolean(raw, LiveProps.DEFAULT_DRM_PRIME);
+    }
+
+    public static boolean effectiveFast() {
+        String raw = firstNonEmpty(
+                PropStore.FF_FAST, LiveProps.FF_FAST, LiveProps.FF_LEGACY_FAST);
+        return PropStore.parseBoolean(raw, LiveProps.DEFAULT_FAST);
+    }
+
+    public static int effectiveThreads() {
+        String raw = firstNonEmpty(
+                PropStore.FF_THREADS, LiveProps.FF_THREADS, LiveProps.FF_LEGACY_THREADS);
+        if (TextUtils.isEmpty(raw)) {
+            return THREADS_AUTO;
+        }
+        try {
+            return Integer.parseInt(raw.trim());
+        } catch (NumberFormatException e) {
+            return THREADS_AUTO;
+        }
+    }
+
+    public static String effectiveDeinterlace() {
+        String raw = firstNonEmpty(
+                PropStore.FF_DEINTERLACE, LiveProps.FF_DEINTERLACE,
+                LiveProps.FF_LEGACY_DEINTERLACE);
+        return TextUtils.isEmpty(raw) ? LiveProps.DEFAULT_DEINTERLACE : raw;
+    }
+
+    public static String effectiveVaapiDeinterlace() {
+        String raw = firstNonEmpty(
+                PropStore.FF_VAAPI_DEINTERLACE, LiveProps.FF_VAAPI_DEINTERLACE,
+                LiveProps.FF_LEGACY_VAAPI_DEINTERLACE);
+        return TextUtils.isEmpty(raw) ? LiveProps.DEFAULT_VAAPI_DEINTERLACE : raw;
+    }
+
+    public static String effectivePixelFormat() {
+        String raw = firstNonEmpty(
+                PropStore.FF_PIXEL_FORMAT, LiveProps.FF_PIXEL_FORMAT,
+                LiveProps.FF_LEGACY_PIXEL_FORMAT);
+        return TextUtils.isEmpty(raw) ? LiveProps.DEFAULT_PIXEL_FORMAT : raw;
+    }
+
+    public static String effectiveLoglevel() {
+        String raw = firstNonEmpty(
+                PropStore.FF_LOGLEVEL, LiveProps.FF_LOGLEVEL, LiveProps.FF_LEGACY_LOGLEVEL);
+        return TextUtils.isEmpty(raw) ? LiveProps.DEFAULT_LOGLEVEL : raw;
+    }
+
+    public static int effectiveRank() {
+        String raw = firstNonEmpty(
+                PropStore.FF_RANK, LiveProps.FF_RANK, LiveProps.FF_LEGACY_RANK);
+        return PropStore.parseUnsignedInt(raw, LiveProps.DEFAULT_RANK);
+    }
+
+    public static int effectiveRankAudio() {
+        String raw = firstNonEmpty(
+                PropStore.FF_RANK_AUDIO, LiveProps.FF_RANK_AUDIO, LiveProps.FF_LEGACY_RANK_AUDIO);
+        return PropStore.parseUnsignedInt(raw, effectiveRank());
+    }
+
+    public static int effectiveRankVideo() {
+        String raw = firstNonEmpty(
+                PropStore.FF_RANK_VIDEO, LiveProps.FF_RANK_VIDEO, LiveProps.FF_LEGACY_RANK_VIDEO);
+        return PropStore.parseUnsignedInt(raw, effectiveRank());
+    }
+
+    private static String firstNonEmpty(String storedKey, String liveKey, String legacyKey) {
+        String value = PropStore.getLive(storedKey);
+        if (!TextUtils.isEmpty(value)) {
+            return value;
+        }
+        value = PropStore.getLive(liveKey);
+        if (!TextUtils.isEmpty(value)) {
+            return value;
+        }
+        if (legacyKey != null) {
+            value = PropStore.getLive(legacyKey);
+            if (!TextUtils.isEmpty(value)) {
+                return value;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Restarts {@code mediaserver} ({@code service media} in
+     * {@code frameworks/av/media/mediaserver/mediaserver.rc}) so it rebuilds
+     * {@code MediaCodecList} with the updated c2.ffmpeg ranks.
+     *
+     * @return true if the {@code ctl.restart} property write succeeded.
+     */
+    public static boolean restartCodecService() {
+        return restartService("media");
+    }
+
+    /** Restarts an init service through {@code ctl.restart}. */
+    public static boolean restartService(String service) {
+        return PropStore.setLive("ctl.restart", service);
+    }
+
+    /** Whether a live property requires restarting {@code mediaserver}. */
+    public static boolean needsRestart(String property) {
+        for (String key : LiveProps.NEEDS_MEDIA_RESTART) {
+            if (key.equals(property)) {
+                return true;
+            }
+        }
+        return false;
+    }
+}

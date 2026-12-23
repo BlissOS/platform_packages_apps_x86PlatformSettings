@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 BlissLabs
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory
+        android:key="media_notice_category"
+        android:title="@string/media_intro_title">
+
+        <Preference
+            android:key="media_intro"
+            android:summary="@string/media_intro_summary"
+            android:persistent="false"
+            android:selectable="false"
+            android:icon="@drawable/ic_info" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="media_acceleration_category"
+        android:title="@string/media_acceleration_title">
+
+        <SwitchPreference
+            android:key="ff_hwaccel"
+            android:title="@string/media_hwaccel_title"
+            android:summary="@string/media_hwaccel_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+        <SwitchPreference
+            android:key="ff_drm_prime"
+            android:title="@string/media_drm_prime_title"
+            android:summary="@string/media_drm_prime_summary"
+            android:defaultValue="true"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="ff_pixel_format"
+            android:title="@string/media_pixel_format_title"
+            android:summary="%s"
+            android:entries="@array/media_pixel_format_entries"
+            android:entryValues="@array/media_pixel_format_values"
+            android:defaultValue="YUV_420"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="media_threads_category"
+        android:title="@string/media_threads_title">
+
+        <ListPreference
+            android:key="ff_threads"
+            android:title="@string/media_threads_pref_title"
+            android:summary="%s"
+            android:entries="@array/media_threads_entries"
+            android:entryValues="@array/media_threads_values"
+            android:defaultValue="0"
+            android:persistent="false" />
+
+        <SwitchPreference
+            android:key="ff_fast"
+            android:title="@string/media_fast_title"
+            android:summary="@string/media_fast_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="media_deinterlace_category"
+        android:title="@string/media_deinterlace_title">
+
+        <ListPreference
+            android:key="ff_deinterlace"
+            android:title="@string/media_deinterlace_pref_title"
+            android:summary="%s"
+            android:entries="@array/media_deinterlace_entries"
+            android:entryValues="@array/media_deinterlace_values"
+            android:defaultValue="auto"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="ff_vaapi_deinterlace"
+            android:title="@string/media_vaapi_deinterlace_title"
+            android:summary="%s"
+            android:entries="@array/media_vaapi_deinterlace_entries"
+            android:entryValues="@array/media_vaapi_deinterlace_values"
+            android:defaultValue="default"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="media_priority_category"
+        android:title="@string/media_priority_title">
+
+        <ListPreference
+            android:key="ff_rank"
+            android:title="@string/media_rank_title"
+            android:summary="%s"
+            android:entries="@array/media_rank_entries"
+            android:entryValues="@array/media_rank_values"
+            android:defaultValue="0"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="ff_rank_audio"
+            android:title="@string/media_rank_audio_title"
+            android:summary="%s"
+            android:entries="@array/media_rank_entries"
+            android:entryValues="@array/media_rank_values"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="ff_rank_video"
+            android:title="@string/media_rank_video_title"
+            android:summary="%s"
+            android:entries="@array/media_rank_entries"
+            android:entryValues="@array/media_rank_values"
+            android:persistent="false" />
+
+        <Preference
+            android:key="media_rank_hint"
+            android:summary="@string/media_rank_hint"
+            android:persistent="false"
+            android:selectable="false"
+            android:icon="@drawable/ic_info" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="media_log_category"
+        android:title="@string/media_log_title">
+
+        <ListPreference
+            android:key="ff_loglevel"
+            android:title="@string/media_loglevel_title"
+            android:summary="%s"
+            android:entries="@array/media_loglevel_entries"
+            android:entryValues="@array/media_loglevel_values"
+            android:defaultValue="info"
+            android:persistent="false" />
+
+        <Preference
+            android:key="ff_restart_service"
+            android:title="@string/media_restart_title"
+            android:summary="@string/media_restart_summary"
+            android:persistent="false"
+            android:icon="@drawable/ic_reset" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="media_reset_category"
+        android:title="@string/media_reset_category_title">
+
+        <Preference
+            android:key="ff_reset"
+            android:title="@string/action_reset"
+            android:summary="@string/media_reset_summary"
+            android:persistent="false"
+            android:icon="@drawable/ic_reset" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

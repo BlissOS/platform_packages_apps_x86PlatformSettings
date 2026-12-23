@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 BlissLabs
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources>
+
+    <string name="app_name">x86 Platform Settings</string>
+    <string name="app_summary">Graphics, input and media tuning for x86 hardware</string>
+
+    <!-- Top level menu -->
+    <string name="category_platform">Platform</string>
+    <string name="category_about">About</string>
+
+    <string name="menu_graphics_title">Graphics</string>
+    <string name="menu_graphics_summary">Performance overlays and GPU driver options</string>
+    <string name="menu_inputs_title">Inputs</string>
+    <string name="menu_inputs_summary">Pointer emulation and input device controls</string>
+    <string name="menu_media_title">Media</string>
+    <string name="menu_media_summary">Video and audio decoder tuning</string>
+
+    <!-- Category hubs -->
+    <string name="graphics_overlays_title">Performance overlays</string>
+    <string name="menu_gallium_hud_title">GalliumHUD</string>
+    <string name="menu_gallium_hud_summary">Live OpenGL ES performance overlay built into Mesa</string>
+
+    <string name="media_codecs_title">Codecs</string>
+    <string name="menu_c2_ffmpeg_title">c2.ffmpeg</string>
+    <string name="menu_c2_ffmpeg_summary">Tune FFmpeg Codec2 decoders and VA-API acceleration</string>
+
+    <!-- Shared -->
+    <string name="action_reset">Reset</string>
+
+    <!-- About -->
+    <string name="about_what">x86 Platform Settings collects the hardware specific knobs that the x86 build of BlissOS exposes.</string>
+    <string name="about_who">This is an open-source project by BlissLabs (https://blisslabs.org), released and protected under the Apache License 2.0.</string>
+    <string name="about_copyright">Copyright © 2026 BlissLabs. All rights reserved.</string>
+
+    <!-- ============================================================ Graphics -->
+    <string name="hud_intro_title">GalliumHUD</string>
+    <string name="hud_intro_summary">Mesa can draw a live performance overlay on top of OpenGL ES apps: frame rate, frame time, CPU load and the rest of the counters below. Because it is built directly into the driver, metrics are measured inside the rendering process without an external profiler.\n\nChoose specific apps below to show the overlay only in those apps, or turn on Apply to all apps to enable it system wide. Force stop and relaunch an app after changing settings; existing OpenGL ES contexts keep their initial configuration.\n\nWith the overlay active, Mesa cannot track buffer ages accurately, which can cause flickering or visual artefacts in some apps. Disable it if you see artefacts.</string>
+
+    <string name="hud_target_title">Target application</string>
+    <string name="hud_enabled_title">Enable GalliumHUD</string>
+    <string name="hud_enabled_summary">Draw the overlay in matching OpenGL ES apps</string>
+    <string name="hud_global_title">Apply to all apps</string>
+    <string name="hud_global_summary">Show the overlay in every OpenGL ES app and system UI instead of only selected apps</string>
+    <string name="hud_target_apps_title">Select target apps</string>
+    <string name="hud_target_apps_not_set">Not set</string>
+    <string name="hud_target_apps_loading">Loading apps…</string>
+    <string name="hud_target_apps_global_summary">Disabled while Apply to all apps is enabled</string>
+    <plurals name="hud_apps_selected">
+        <item quantity="one">%1$d app selected</item>
+        <item quantity="other">%1$d apps selected</item>
+    </plurals>
+
+    <string name="hud_daemon_title">Daemon configuration</string>
+    <string name="hud_daemon_enable_title">Enable Mesa Overlay Daemon</string>
+    <string name="hud_daemon_enable_summary">Required for CPU load metrics (shared with Mesa Overlay)</string>
+    <string name="hud_daemon_status_title">Daemon status</string>
+    <string name="daemon_status_running">Running</string>
+    <string name="daemon_status_restarting">Restarting</string>
+    <string name="daemon_status_stopped">Stopped</string>
+    <string name="daemon_status_unknown">Unknown</string>
+    <string name="hud_daemon_disable_cpu_warning">Disable the CPU load metric or GalliumHUD before stopping the daemon</string>
+    <string name="hud_daemon_starting_for_cpu">Starting Mesa Overlay Daemon for CPU load…</string>
+
+    <string name="hud_counters_title">Counters</string>
+
+    <string name="hud_metrics_title">Metrics</string>
+    <string name="hud_metrics_summary">Choose which counters to plot</string>
+
+    <string name="hud_layout_title">Graph layout</string>
+
+    <string name="hud_status_title">Current configuration</string>
+    <string name="hud_status_off">Disabled. GALLIUM_HUD is not set.</string>
+    <string name="hud_status_no_metrics">Enabled, but no metrics are selected. GALLIUM_HUD is not set.</string>
+    <string name="hud_status_no_apps">Enabled, but no target apps are selected. Select target apps above or enable Apply to all apps.</string>
+    <string name="hud_status_on_global">Active for all apps.\nGALLIUM_HUD=%1$s</string>
+    <plurals name="hud_status_on_apps">
+        <item quantity="one">Active for %1$d app.\nGALLIUM_HUD=%2$s</item>
+        <item quantity="other">Active for %1$d apps.\nGALLIUM_HUD=%2$s</item>
+    </plurals>
+
+    <string name="hud_period_title">Update period</string>
+    <string name="hud_period_summary">How often the graphs are redrawn</string>
+
+    <string name="hud_appearance_title">Appearance</string>
+    <string name="hud_visible_title">HUD visible</string>
+    <string name="hud_visible_summary">Whether the overlay is drawn at all</string>
+
+    <string name="hud_opacity_title">Background opacity</string>
+    <string name="hud_opacity_summary">Background transparency as a percentage</string>
+
+    <string name="hud_scale_title">Text scale</string>
+    <string name="hud_scale_summary">Integer scale factor, for high density displays</string>
+
+    <string name="hud_rotation_title">Rotation</string>
+    <string name="hud_rotation_summary">Rotate the overlay. Mesa only accepts multiples of 90°.</string>
+
+    <string name="hud_vulkan_title">Vulkan</string>
+    <string name="hud_vulkan_summary">These options only affect OpenGL ES apps. GalliumHUD is part of the Gallium driver and has no Vulkan counterpart. For the same measurements on Vulkan games, use the Mesa Overlay layer instead: look under Developer options for Mesa Overlay.</string>
+
+    <!-- Pane geometry. All of it is optional; see HudConfig.build(). -->
+    <string name="hud_pane_title">Pane position and size</string>
+    <string name="hud_pane_summary">Left alone, Mesa places the overlay in the top left corner at a size that suits your display. Fill these in only to move or resize it, and clear a field to hand that setting back to Mesa. Width, height and Y axis options apply to graph layouts.\n\nA pane drawn outside the visible area looks exactly the same as no overlay at all, so check here first if you have enabled it and cannot see anything.</string>
+    <string name="hud_x_title">Horizontal position</string>
+    <string name="hud_x_summary">Pixels from the left edge. Mesa uses 10</string>
+    <string name="hud_y_title">Vertical position</string>
+    <string name="hud_y_summary">Pixels from the top edge. Mesa uses 10</string>
+    <string name="hud_width_title">Width</string>
+    <string name="hud_width_summary">Pane width in pixels. Mesa uses 251, and never goes below 80</string>
+    <string name="hud_height_title">Height</string>
+    <string name="hud_height_summary">Pane height in pixels. Mesa uses 100, and never goes below 50</string>
+    <string name="hud_ceiling_title">Y axis maximum</string>
+    <string name="hud_ceiling_summary">Leave at 0 to let the graph scale itself. Any other value fixes the top of the scale, which is useful when comparing two runs against the same ceiling</string>
+    <string name="hud_dynamic_title">Rescale automatically</string>
+    <string name="hud_dynamic_summary">Let the graph choose its own Y axis maximum instead of using a fixed one</string>
+    <string name="hud_pane_clear_title">Let Mesa place the pane</string>
+    <string name="hud_pane_clear_summary">Clear all six fields and go back to the default position and size</string>
+    <string name="hud_pane_px_custom">%1$d px (Mesa default: %2$d)</string>
+    <string name="hud_ceiling_custom">Fixed at %1$d</string>
+    <string name="hud_pane_invalid">Enter a whole number (0 or higher)</string>
+
+    <string name="hud_reset_category_title">Reset</string>
+    <string name="hud_reset_summary">Restore every GalliumHUD option to its default</string>
+    <string name="hud_reset_title">Reset GalliumHUD?</string>
+    <string name="hud_reset_message">This clears the GALLIUM_HUD options, target app selection, and restores default values.</string>
+    <string name="hud_reset_done">GalliumHUD options reset</string>
+
+    <!-- ============================================================== Inputs -->
+    <string name="inputs_devices_title">Input devices</string>
+    <string name="inputs_open_inputctl_title">Open Inputctl</string>
+    <string name="inputs_open_inputctl_summary">Block, unblock and automate input devices</string>
+    <string name="inputctl_not_installed">Inputctl is not installed on this build</string>
+
+    <string name="inputs_pointer_title">Pointer</string>
+    <string name="inputs_force_click_title">Force mouse click as touch</string>
+    <string name="inputs_force_click_summary">Report the mouse as a touchscreen, so apps that only listen for touch respond to clicks</string>
+
+    <!-- =============================================================== Media -->
+    <string name="media_intro_title">c2.ffmpeg</string>
+    <string name="media_intro_summary">These options tune the c2.ffmpeg decoders, which are the codecs to use on this build. Look for c2.ffmpeg.h264.decoder and its siblings, not OMX.ffmpeg.\n\nc2.ffmpeg covers both halves of decoding. It is a software decoder, and it can also use VA-API to hand the heavy work to the GPU when a hardware path is available, so it is worth enabling hardware acceleration rather than assuming the codecs named after the GPU are the only accelerated ones.</string>
+
+    <string name="media_acceleration_title">Acceleration</string>
+    <string name="media_hwaccel_title">Hardware acceleration</string>
+    <string name="media_hwaccel_summary">Use the GPU to decode video when a hardware decoder path is available. Forces single threaded decoding when on.</string>
+
+    <string name="media_drm_prime_title">Zero copy output</string>
+    <string name="media_drm_prime_summary">Hand decoded surfaces to the framework as DRM PRIME buffers instead of copying them into linear memory. Turning this off falls back to downloading every frame.</string>
+
+    <string name="media_pixel_format_title">Output pixel format</string>
+
+    <string name="media_threads_title">Threads</string>
+    <string name="media_threads_pref_title">Decoder threads</string>
+    <string name="media_fast_title">Fast decoding</string>
+    <string name="media_fast_summary">Skip some of the decoder error checking for speed, at the cost of tolerating malformed streams. Useful for damaged video.</string>
+
+    <string name="media_deinterlace_title">Deinterlacing</string>
+    <string name="media_deinterlace_pref_title">Deinterlace mode</string>
+    <string name="media_vaapi_deinterlace_title">Hardware deinterlace mode</string>
+
+    <string name="media_priority_title">Decoder priority</string>
+    <string name="media_rank_title">Codec rank</string>
+    <string name="media_rank_audio_title">Audio rank</string>
+    <string name="media_rank_video_title">Video rank</string>
+    <string name="media_rank_hint">The rank decides which decoder Android picks when several can handle a stream, and a lower number wins. On this build c2.ffmpeg outranks the older OMX.ffmpeg.* components out of the box, so you normally do not need to touch this. It is here for forcing a specific decoder, or for taking the c2.ffmpeg store out of selection entirely by choosing Disabled.\n\nThe list is cached the first time mediaserver lists the codecs, so a change only takes effect after mediaserver restarts. Use the restart button below.</string>
+
+    <string name="media_log_title">Logging</string>
+    <string name="media_loglevel_title">FFmpeg log level</string>
+    <string name="media_restart_title">Restart mediaserver</string>
+    <string name="media_restart_summary">Restart mediaserver so a new codec rank is picked up. Everything else on this page applies on the next stream</string>
+    <string name="media_restart_hint">Codec rank changes take effect after mediaserver restarts. Tap Restart mediaserver below.</string>
+
+    <string name="media_restart_done">Restarting mediaserver</string>
+    <string name="media_restart_failed">Could not restart mediaserver</string>
+
+    <string name="media_reset_category_title">Reset</string>
+    <string name="media_reset_summary">Restore every media option to its default</string>
+    <string name="media_reset_title">Reset media options?</string>
+    <string name="media_reset_message">This clears the c2.ffmpeg options and restores their default values.</string>
+    <string name="media_reset_done">Media options reset</string>
+
+</resources>
