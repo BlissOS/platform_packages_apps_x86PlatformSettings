@@ -25,6 +25,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
+import org.blisslabs.x86platformsettings.fragments.C2AndroidFragment;
 import org.blisslabs.x86platformsettings.fragments.C2FfmpegFragment;
 import org.blisslabs.x86platformsettings.fragments.GalliumHudFragment;
 import org.blisslabs.x86platformsettings.fragments.GraphicsFragment;
@@ -103,6 +104,8 @@ public class MainActivity extends FragmentActivity
             actionBar.setTitle(R.string.menu_media_title);
         } else if (current instanceof C2FfmpegFragment) {
             actionBar.setTitle(R.string.menu_c2_ffmpeg_title);
+        } else if (current instanceof C2AndroidFragment) {
+            actionBar.setTitle(R.string.menu_c2_android_title);
         } else {
             actionBar.setTitle(R.string.app_name);
         }

@@ -84,6 +84,15 @@ public final class PropStore {
             FF_LOGLEVEL, FF_PIXEL_FORMAT,
     };
 
+    // c2.android state.
+    public static final String C2_PREFER_RGB = PREFIX + "c2_prefer_rgb";
+    public static final String C2_FORCE_RGB = PREFIX + "c2_force_rgb";
+
+    /** Every c2.android key this app owns. */
+    public static final String[] C2_ANDROID_KEYS = {
+            C2_PREFER_RGB, C2_FORCE_RGB,
+    };
+
     /** Every durable key this app owns, for bulk reset paths. */
     public static final String[] OWNED_KEYS = {
             HUD_ENABLED, HUD_GLOBAL, HUD_METRICS, HUD_LAYOUT, HUD_PERIOD,
@@ -92,6 +101,7 @@ public final class PropStore {
             FF_THREADS, FF_FAST, FF_HWACCEL, FF_DRM_PRIME, FF_DEINTERLACE,
             FF_VAAPI_DEINTERLACE, FF_RANK, FF_RANK_AUDIO, FF_RANK_VIDEO,
             FF_LOGLEVEL, FF_PIXEL_FORMAT,
+            C2_PREFER_RGB, C2_FORCE_RGB,
     };
 
     private PropStore() {
@@ -259,5 +269,6 @@ public final class PropStore {
             MesaOptions.clear(option);
         }
         LiveProps.clearAll();
+        LiveProps.clearC2Android();
     }
 }

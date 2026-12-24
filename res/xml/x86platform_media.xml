@@ -29,6 +29,14 @@
             android:persistent="false"
             app:fragment="org.blisslabs.x86platformsettings.fragments.C2FfmpegFragment" />
 
+        <Preference
+            android:key="menu_c2_android"
+            android:title="@string/menu_c2_android_title"
+            android:summary="@string/menu_c2_android_summary"
+            android:icon="@drawable/ic_media"
+            android:persistent="false"
+            app:fragment="org.blisslabs.x86platformsettings.fragments.C2AndroidFragment" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>

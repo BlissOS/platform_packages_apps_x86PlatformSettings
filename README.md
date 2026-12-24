@@ -19,6 +19,7 @@ A system app that brings x86 platform tunables into Android Settings. Made for [
 - **Media -> c2.ffmpeg**: Tune the `c2.ffmpeg` Codec2 decoders (not legacy `OMX.ffmpeg`).
   - Toggle VA-API hardware acceleration, DRM-PRIME zero-copy output, fast decoding, decoder thread count, output pixel format, deinterlacing modes, and FFmpeg log level.
   - Adjust global/audio/video Codec2 component ranks and restart `mediaserver` to apply rank changes.
+- **Media -> c2.android**: Configure RGB output formats (`RGBA_8888`, `RGBX_8888`, `BGRA_8888`, `RGB_565`, or `YUV_420`) for Android's built-in software video decoders, with optional force-override mode (`media.c2.prefer_rgb_format` / `media.c2.force_rgb_format`).
 
 ## Current Limitations
 

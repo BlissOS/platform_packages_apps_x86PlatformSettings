@@ -58,6 +58,13 @@ on property:persist.vendor.x86.ff_loglevel=*
 on property:persist.vendor.x86.ff_pixfmt=*
     setprop vendor.ffmpeg-codec2.pixel_format ${persist.vendor.x86.ff_pixfmt}
 
+# c2.android RGB output format preferences.
+on property:persist.vendor.x86.c2_prefer_rgb=*
+    setprop media.c2.prefer_rgb_format ${persist.vendor.x86.c2_prefer_rgb}
+
+on property:persist.vendor.x86.c2_force_rgb=*
+    setprop media.c2.force_rgb_format ${persist.vendor.x86.c2_force_rgb}
+
 # Scalar GalliumHUD appearance options.
 on property:persist.vendor.x86.hud_visible=*
     setprop vendor.mesa.gallium.hud.visible ${persist.vendor.x86.hud_visible}

@@ -38,6 +38,8 @@
     <string name="media_codecs_title">Bộ giải mã</string>
     <string name="menu_c2_ffmpeg_title">c2.ffmpeg</string>
     <string name="menu_c2_ffmpeg_summary">Tinh chỉnh bộ giải mã FFmpeg Codec2 và tăng tốc VA-API</string>
+    <string name="menu_c2_android_title">c2.android</string>
+    <string name="menu_c2_android_summary">Cấu hình định dạng đầu ra RGB cho bộ giải mã video phần mềm tích hợp</string>
 
     <!-- Dùng chung -->
     <string name="action_reset">Đặt lại</string>
@@ -188,5 +190,24 @@
     <string name="media_reset_title">Đặt lại tùy chọn phương tiện?</string>
     <string name="media_reset_message">Thao tác này xóa các tùy chọn c2.ffmpeg và khôi phục giá trị mặc định.</string>
     <string name="media_reset_done">Đã đặt lại tùy chọn phương tiện</string>
+
+    <!-- =========================================================== c2.android -->
+    <string name="c2_android_intro_title">c2.android</string>
+    <string name="c2_android_intro_summary">Các bộ giải mã video phần mềm tích hợp c2.android.* của Android (AVC, HEVC, MPEG2, MPEG4/H.263, VP8/VP9 và AV1) mặc định xuất khung hình YUV 4:2:0. Trên BlissOS, chúng cũng có thể chuyển đổi khung hình sang RGB bằng libyuv khi GPU hoặc gralloc cần bề mặt RGB.\n\nKhi khởi động, init.sh tự chọn định dạng mặc định cho GPU của bạn. Thay đổi ở đây sẽ ghi đè mặc định đó và được lưu lại qua các lần khởi động lại.</string>
+
+    <string name="c2_android_output_title">Định dạng đầu ra</string>
+    <string name="c2_android_rgb_format_title">Định dạng pixel đầu ra</string>
+    <string name="c2_android_force_rgb_title">Ép ghi đè định dạng</string>
+    <string name="c2_android_force_rgb_summary">Ghi đè cả định dạng màu mà ứng dụng yêu cầu cụ thể bằng định dạng RGB đã chọn</string>
+    <string name="c2_android_force_rgb_disabled_summary">Chọn một định dạng pixel RGB ở trên để ép ghi đè</string>
+    <string name="c2_android_rgb_hint">Khi tắt Ép ghi đè định dạng, định dạng RGB đã chọn chỉ dùng khi ứng dụng không yêu cầu định dạng màu cụ thể (media.c2.prefer_rgb_format). Khi bật, nó cũng ghi đè các yêu cầu cụ thể từ ứng dụng (media.c2.force_rgb_format) cho các bộ giải mã video không tunnel.\n\nThay đổi đầu ra của bộ giải mã áp dụng ở luồng phát tiếp theo. Với RGBA 8888, BGRA 8888 và RGB 565, khởi động lại mediaserver cũng cập nhật định dạng màu mặc định được công bố trong MediaCodecInfo (RGBX 8888 chỉ dùng nội bộ).</string>
+
+    <string name="c2_android_service_title">Dịch vụ</string>
+    <string name="c2_android_restart_summary">Khởi động lại mediaserver để MediaCodecInfo cập nhật định dạng RGB mặc định mới. Đầu ra thực tế của bộ giải mã áp dụng ở luồng phát tiếp theo</string>
+
+    <string name="c2_android_reset_summary">Xóa các ghi đè RGB của c2.android và trở về mặc định hệ thống</string>
+    <string name="c2_android_reset_title">Đặt lại tùy chọn c2.android?</string>
+    <string name="c2_android_reset_message">Thao tác này xóa các ghi đè định dạng RGB của c2.android. Mặc định theo GPU của bạn sẽ được khôi phục ở lần khởi động lại tiếp theo.</string>
+    <string name="c2_android_reset_done">Đã đặt lại tùy chọn c2.android</string>
 
 </resources>

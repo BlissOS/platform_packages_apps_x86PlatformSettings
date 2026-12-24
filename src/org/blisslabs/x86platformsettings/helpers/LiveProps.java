@@ -171,11 +171,38 @@ public final class LiveProps {
     public static final String FF_LEGACY_PIXEL_FORMAT = "persist.ffmpeg-codec2.pixel_format";
     public static final String DEFAULT_PIXEL_FORMAT = "YUV_420";
 
-    /** Every non-Mesa live property this app drives, for the reset path. */
+    /** Every non-Mesa live c2.ffmpeg property this app drives, for the reset path. */
     public static final String[] MEDIA_PROPERTIES = {
             FF_DEINTERLACE, FF_VAAPI_DEINTERLACE, FF_THREADS, FF_FAST,
             FF_DRM_PRIME, FF_RANK, FF_RANK_AUDIO, FF_RANK_VIDEO, FF_LOGLEVEL,
             FF_HWACCEL, FF_PIXEL_FORMAT,
+    };
+
+    // ------------------------------------------------------------ c2.android --
+
+    /**
+     * Preferred RGB output format for non-tunneled {@code c2.android.*} video
+     * decoders when an app does not request an explicit color format. Read by
+     * {@code CCodec::configure()} and {@code Codec2InfoBuilder} in
+     * {@code frameworks/av/media/codec2/sfplugin/}.
+     */
+    public static final String C2_PREFER_RGB_FORMAT = "media.c2.prefer_rgb_format";
+    public static final String C2_LEGACY_PREFER_RGBA = "media.c2.prefer_rgba8888";
+
+    /**
+     * Forced RGB output format for non-tunneled {@code c2.android.*} video
+     * decoders, overriding explicit client {@code KEY_COLOR_FORMAT} requests.
+     * Takes precedence over {@link #C2_PREFER_RGB_FORMAT}.
+     */
+    public static final String C2_FORCE_RGB_FORMAT = "media.c2.force_rgb_format";
+    public static final String C2_LEGACY_FORCE_RGBA = "media.c2.force_rgba8888";
+
+    /** Default non-RGB value when no RGB output override is active. */
+    public static final String DEFAULT_C2_RGB_FORMAT = "YUV_420";
+
+    /** Every live c2.android property this app drives, for the reset path. */
+    public static final String[] C2_ANDROID_PROPERTIES = {
+            C2_PREFER_RGB_FORMAT, C2_FORCE_RGB_FORMAT,
     };
 
     /**
@@ -190,13 +217,20 @@ public final class LiveProps {
     }
 
     /**
-     * Clears every live media override written by this app so consumers fall
-     * back to any {@code init.sh} baseline and then their compiled-in defaults.
-     * Both {@code android::base::GetProperty()} and libcutils
+     * Clears every live c2.ffmpeg override written by this app so consumers
+     * fall back to any {@code init.sh} baseline and then their compiled-in
+     * defaults. Both {@code android::base::GetProperty()} and libcutils
      * {@code property_get()} treat an empty property the same as an unset one.
      */
     public static void clearAll() {
         for (String key : MEDIA_PROPERTIES) {
+            PropStore.setLive(key, "");
+        }
+    }
+
+    /** Clears every live c2.android RGB override written by this app. */
+    public static void clearC2Android() {
+        for (String key : C2_ANDROID_PROPERTIES) {
             PropStore.setLive(key, "");
         }
     }

@@ -83,6 +83,23 @@
         <item>BGRA_8888</item>
     </string-array>
 
+    <!-- RGB output formats read by CCodec.cpp and Codec2InfoBuilder.cpp. -->
+    <string-array name="c2_android_rgb_format_entries">
+        <item>YUV 4:2:0 (default)</item>
+        <item>RGBA 8888</item>
+        <item>RGBX 8888</item>
+        <item>BGRA 8888</item>
+        <item>RGB 565</item>
+    </string-array>
+
+    <string-array name="c2_android_rgb_format_values" translatable="false">
+        <item>YUV_420</item>
+        <item>RGBA_8888</item>
+        <item>RGBX_8888</item>
+        <item>BGRA_8888</item>
+        <item>RGB_565</item>
+    </string-array>
+
     <!--
         Codec2 component rank. Lower wins: components are sorted ascending on
         rank and the first match is used.

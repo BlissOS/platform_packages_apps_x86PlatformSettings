@@ -38,6 +38,8 @@
     <string name="media_codecs_title">Codecs</string>
     <string name="menu_c2_ffmpeg_title">c2.ffmpeg</string>
     <string name="menu_c2_ffmpeg_summary">Tune FFmpeg Codec2 decoders and VA-API acceleration</string>
+    <string name="menu_c2_android_title">c2.android</string>
+    <string name="menu_c2_android_summary">Configure RGB output formats for built-in software video decoders</string>
 
     <!-- Shared -->
     <string name="action_reset">Reset</string>
@@ -191,5 +193,24 @@
     <string name="media_reset_title">Reset media options?</string>
     <string name="media_reset_message">This clears the c2.ffmpeg options and restores their default values.</string>
     <string name="media_reset_done">Media options reset</string>
+
+    <!-- =========================================================== c2.android -->
+    <string name="c2_android_intro_title">c2.android</string>
+    <string name="c2_android_intro_summary">Android\'s built-in c2.android.* software video decoders (AVC, HEVC, MPEG2, MPEG4/H.263, VP8/VP9 and AV1) normally output YUV 4:2:0 frames. On BlissOS they can also convert decoded frames to RGB using libyuv when a GPU or gralloc implementation needs RGB surfaces.\n\nAt boot, init.sh chooses a default format for your GPU. Changing it here overrides that baseline and persists across reboots.</string>
+
+    <string name="c2_android_output_title">Output format</string>
+    <string name="c2_android_rgb_format_title">Output pixel format</string>
+    <string name="c2_android_force_rgb_title">Force format override</string>
+    <string name="c2_android_force_rgb_summary">Override explicit color format requests from apps with the selected RGB format</string>
+    <string name="c2_android_force_rgb_disabled_summary">Select an RGB pixel format above to force overrides</string>
+    <string name="c2_android_rgb_hint">When Force format override is off, the chosen RGB format is used only when an app does not request a specific color format (media.c2.prefer_rgb_format). When on, it overrides explicit client requests as well (media.c2.force_rgb_format) for non-tunneled video decoders.\n\nDecoder output changes apply on the next stream. For RGBA 8888, BGRA 8888 and RGB 565, restarting mediaserver also updates the default color format advertised in MediaCodecInfo (RGBX 8888 stays internal).</string>
+
+    <string name="c2_android_service_title">Service</string>
+    <string name="c2_android_restart_summary">Restart mediaserver so MediaCodecInfo reflects the updated default RGB format. Actual decoder output applies on the next stream</string>
+
+    <string name="c2_android_reset_summary">Clear c2.android RGB overrides and return to the system default</string>
+    <string name="c2_android_reset_title">Reset c2.android options?</string>
+    <string name="c2_android_reset_message">This clears your c2.android RGB format overrides. Your GPU\'s boot default will be restored on the next reboot.</string>
+    <string name="c2_android_reset_done">c2.android options reset</string>
 
 </resources>

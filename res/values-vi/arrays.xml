@@ -44,6 +44,14 @@
         <item>BGRA 8888</item>
     </string-array>
 
+    <string-array name="c2_android_rgb_format_entries">
+        <item>YUV 4:2:0 (mặc định)</item>
+        <item>RGBA 8888</item>
+        <item>RGBX 8888</item>
+        <item>BGRA 8888</item>
+        <item>RGB 565</item>
+    </string-array>
+
     <string-array name="media_rank_entries">
         <item>Ưu tiên c2.ffmpeg</item>
         <item>Ưu tiên bộ giải mã tích hợp</item>

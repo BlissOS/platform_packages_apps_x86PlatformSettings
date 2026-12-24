@@ -10,7 +10,7 @@ Read this before changing the app or its platform counterparts (`external/mesa`,
   platform tunables organized under expandable category hubs:
   - **Graphics** (`GraphicsFragment`) -> **GalliumHUD** (`GalliumHudFragment`)
   - **Inputs** (`InputsFragment`: Inputctl launcher + pointer toggle)
-  - **Media** (`MediaFragment`) -> **c2.ffmpeg** (`C2FfmpegFragment`)
+  - **Media** (`MediaFragment`) -> **c2.ffmpeg** (`C2FfmpegFragment`) and **c2.android** (`C2AndroidFragment`)
 - Keep the app a thin front end onto platform properties and `Settings.System`.
   Do not add persistent background services to watch foreground apps; do
   filtering inside the platform component (as with `GALLIUM_HUD_APP` in Mesa).
@@ -132,6 +132,16 @@ Read this before changing the app or its platform counterparts (`external/mesa`,
   (NOT `yadif` modes).
 - Restarting `mediaserver` requires `ctl.restart=media` (`service media` in
   `frameworks/av/media/mediaserver/mediaserver.rc`).
+- **`c2.android` RGB output (`media.c2.{prefer,force}_rgb_format`)**:
+  - Read in `CCodec::configure()` (applies next stream) and
+    `Codec2InfoBuilder::addSupportedColorFormats()` (cached in `mediaserver`,
+    except `RGBX_8888` which remains internal).
+  - Precedence: `media.c2.force_rgb_format > media.c2.force_rgba8888 >
+    media.c2.prefer_rgb_format > media.c2.prefer_rgba8888`.
+  - `device/generic/common/init.sh` sets a per-GPU baseline on
+    `media.c2.prefer_rgb_format` at boot. Keep `persist.vendor.x86.c2_*`
+    strictly presence-gated so untouched systems preserve `init.sh`, and write
+    `"YUV_420"` explicitly when the user selects YUV so it overrides `init.sh`.
 - The aggregate `cpu` counter connects to `mesa_overlay_daemon`
   (`@mesa_overlay_stat`), owned by MesaOverlay. Do not duplicate its init
   service definition; start/stop it via `CpuReader` (`ctl.start` / `ctl.stop`
@@ -154,12 +164,13 @@ Keep property knowledge strictly out of UI fragments:
   stores target apps in device-protected `SharedPreferences`, and publishes
   `GALLIUM_HUD_APP` + `GALLIUM_HUD` + scalar Mesa options.
 - `helpers/MediaConfig.java` — resolves effective display values, mirrors
-  `c2.ffmpeg` properties, and restarts `service media`.
+  `c2.ffmpeg` and `c2.android` properties, and restarts `service media`.
 - `helpers/InputSettings.java` — `Settings.System.FORCE_MOUSE_AS_TOUCH` and
   same-task Inputctl launch intent.
 - `helpers/CpuReader.java` — starts, stops, and queries `mesa_overlay_daemon`.
 - `fragments/` — UI wiring only (`X86PlatformMainFragment`, `GraphicsFragment`,
-  `GalliumHudFragment`, `InputsFragment`, `MediaFragment`, `C2FfmpegFragment`).
+  `GalliumHudFragment`, `InputsFragment`, `MediaFragment`, `C2FfmpegFragment`,
+  `C2AndroidFragment`).
 
 ## UI conventions
 

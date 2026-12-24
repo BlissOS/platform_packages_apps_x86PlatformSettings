@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 BlissLabs
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory
+        android:key="c2_intro_category"
+        android:title="@string/c2_android_intro_title">
+
+        <Preference
+            android:key="c2_intro"
+            android:summary="@string/c2_android_intro_summary"
+            android:persistent="false"
+            android:selectable="false"
+            android:icon="@drawable/ic_info" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="c2_output_category"
+        android:title="@string/c2_android_output_title">
+
+        <ListPreference
+            android:key="c2_rgb_format"
+            android:title="@string/c2_android_rgb_format_title"
+            android:summary="%s"
+            android:entries="@array/c2_android_rgb_format_entries"
+            android:entryValues="@array/c2_android_rgb_format_values"
+            android:defaultValue="YUV_420"
+            android:persistent="false" />
+
+        <SwitchPreference
+            android:key="c2_force_rgb"
+            android:title="@string/c2_android_force_rgb_title"
+            android:summary="@string/c2_android_force_rgb_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+        <Preference
+            android:key="c2_rgb_hint"
+            android:summary="@string/c2_android_rgb_hint"
+            android:persistent="false"
+            android:selectable="false"
+            android:icon="@drawable/ic_info" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="c2_service_category"
+        android:title="@string/c2_android_service_title">
+
+        <Preference
+            android:key="c2_restart_service"
+            android:title="@string/media_restart_title"
+            android:summary="@string/c2_android_restart_summary"
+            android:persistent="false"
+            android:icon="@drawable/ic_reset" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="c2_reset_category"
+        android:title="@string/media_reset_category_title">
+
+        <Preference
+            android:key="c2_reset"
+            android:title="@string/action_reset"
+            android:summary="@string/c2_android_reset_summary"
+            android:persistent="false"
+            android:icon="@drawable/ic_reset" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>
