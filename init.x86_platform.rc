@@ -77,3 +77,13 @@ on property:persist.vendor.x86.hud_scale=*
 
 on property:persist.vendor.x86.hud_rotation=*
     setprop vendor.mesa.gallium.hud.rotation ${persist.vendor.x86.hud_rotation}
+
+# Surface IPTS/ITHC kernel module reload-on-resume toggle and calibration timeout.
+on property:persist.vendor.x86.iptsd_reload_resume=*
+    setprop persist.vendor.iptsd.reload_on_resume ${persist.vendor.x86.iptsd_reload_resume}
+
+on property:persist.vendor.x86.iptsd_calib_timeout=*
+    setprop vendor.iptsd.calib.timeout ${persist.vendor.x86.iptsd_calib_timeout}
+
+on property:persist.vendor.x86.iptsd_calib_stop=*
+    setprop vendor.iptsd.calib.stop ${persist.vendor.x86.iptsd_calib_stop}

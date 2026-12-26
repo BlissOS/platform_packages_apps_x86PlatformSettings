@@ -30,6 +30,7 @@ import org.blisslabs.x86platformsettings.fragments.C2FfmpegFragment;
 import org.blisslabs.x86platformsettings.fragments.GalliumHudFragment;
 import org.blisslabs.x86platformsettings.fragments.GraphicsFragment;
 import org.blisslabs.x86platformsettings.fragments.InputsFragment;
+import org.blisslabs.x86platformsettings.fragments.IptsTouchscreenFragment;
 import org.blisslabs.x86platformsettings.fragments.MediaFragment;
 import org.blisslabs.x86platformsettings.fragments.X86PlatformMainFragment;
 
@@ -100,6 +101,8 @@ public class MainActivity extends FragmentActivity
             actionBar.setTitle(R.string.menu_gallium_hud_title);
         } else if (current instanceof InputsFragment) {
             actionBar.setTitle(R.string.menu_inputs_title);
+        } else if (current instanceof IptsTouchscreenFragment) {
+            actionBar.setTitle(R.string.menu_ipts_title);
         } else if (current instanceof MediaFragment) {
             actionBar.setTitle(R.string.menu_media_title);
         } else if (current instanceof C2FfmpegFragment) {

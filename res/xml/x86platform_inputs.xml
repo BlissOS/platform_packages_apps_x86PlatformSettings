@@ -14,7 +14,8 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <PreferenceCategory
         android:key="inputs_devices_category"
@@ -26,6 +27,20 @@
             android:summary="@string/inputs_open_inputctl_summary"
             android:persistent="false"
             android:icon="@drawable/ic_open_in_new" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="inputs_touchscreen_category"
+        android:title="@string/inputs_touchscreen_title">
+
+        <Preference
+            android:key="menu_ipts_touchscreen"
+            android:title="@string/menu_ipts_title"
+            android:summary="@string/menu_ipts_summary"
+            android:persistent="false"
+            android:icon="@drawable/ic_touchscreen"
+            app:fragment="org.blisslabs.x86platformsettings.fragments.IptsTouchscreenFragment" />
 
     </PreferenceCategory>
 

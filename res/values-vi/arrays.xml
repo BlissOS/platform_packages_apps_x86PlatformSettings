@@ -70,4 +70,13 @@
         <item>Truy vết (Trace)</item>
     </string-array>
 
+    <string-array name="ipts_calib_duration_entries">
+        <item>10 giây</item>
+        <item>15 giây</item>
+        <item>20 giây (mặc định)</item>
+        <item>30 giây</item>
+        <item>45 giây</item>
+        <item>60 giây</item>
+    </string-array>
+
 </resources>

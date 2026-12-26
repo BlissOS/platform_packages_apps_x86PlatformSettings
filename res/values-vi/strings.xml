@@ -149,6 +149,77 @@
     <string name="inputs_force_click_title">Buộc nhấp chuột thành chạm</string>
     <string name="inputs_force_click_summary">Báo cáo chuột như một màn hình cảm ứng, để các ứng dụng chỉ lắng nghe sự kiện chạm phản hồi với cú nhấp</string>
 
+    <string name="inputs_touchscreen_title">Màn hình cảm ứng</string>
+    <string name="menu_ipts_title">Cảm ứng Surface (IPTS)</string>
+    <string name="menu_ipts_summary">Quản lý dịch vụ cảm ứng IPTS/ITHC và hiệu chuẩn</string>
+    <string name="inputs_ipts_no_hardware">Không phát hiện phần cứng IPTS/ITHC</string>
+    <string name="inputs_ipts_summary_detected">Driver: %1$s · %2$s</string>
+
+    <!-- =========================================================== IPTS -->
+    <string name="ipts_intro_title">Cảm ứng IPTS</string>
+    <string name="ipts_intro_summary">Các thiết bị Microsoft Surface dùng Intel Precise Touch (IPTS hoặc ITHC) dựa vào tiến trình nền iptsd do iptsd-runner quản lý để chuyển dữ liệu cảm ứng thô thành sự kiện chạm Android.\n\nHiệu chuẩn sẽ đo kích thước và tỉ lệ tiếp xúc ngón tay để tạo tệp cấu hình riêng trong /data/vendor/iptsd.d/.</string>
+
+    <string name="ipts_service_title">Dịch vụ và phần cứng</string>
+    <string name="ipts_enabled_title">Bật dịch vụ cảm ứng IPTS</string>
+    <string name="ipts_enabled_summary">Chạy iptsd-runner để quản lý các thiết bị hidraw IPTS/ITHC</string>
+    <string name="ipts_status_title">Trạng thái dịch vụ</string>
+    <plurals name="ipts_status_running_devices">
+        <item quantity="other">Đang chạy (%1$d thiết bị hoạt động)</item>
+    </plurals>
+    <string name="ipts_status_running_waiting">Đang chạy (đang chờ thiết bị)</string>
+    <string name="ipts_driver_title">Driver nhân</string>
+    <string name="ipts_driver_ipts">IPTS (MEI · Surface Pro 4–7)</string>
+    <string name="ipts_driver_ithc">ITHC (PCI · Surface Pro 7+ trở lên)</string>
+    <string name="ipts_driver_both">IPTS và ITHC</string>
+    <string name="ipts_driver_none">Không phát hiện</string>
+    <string name="ipts_device_title">Thiết bị hidraw phát hiện được</string>
+    <string name="ipts_device_none">Không có</string>
+    <string name="ipts_restart_title">Khởi động lại dịch vụ IPTS</string>
+    <string name="ipts_restart_summary">Khởi động lại iptsd-runner và quét lại thiết bị hidraw</string>
+    <string name="ipts_restart_done">Đang khởi động lại iptsd-runner</string>
+    <string name="ipts_service_action_failed">Không thể cập nhật dịch vụ IPTS</string>
+
+    <string name="ipts_driver_options_title">Tùy chọn driver</string>
+    <string name="ipts_reload_resume_title">Tải lại driver khi thức dậy</string>
+    <string name="ipts_reload_resume_summary">Tải lại mô-đun nhân ipts/ithc sau khi ngủ để khắc phục lỗi mất cảm ứng sau khi đánh thức</string>
+
+    <string name="ipts_calibration_title">Hiệu chuẩn</string>
+    <string name="ipts_calib_status_title">Hiệu chuẩn hiện tại</string>
+    <string name="ipts_calib_status_preset">Đang dùng cấu hình mặc định của thiết bị</string>
+    <string name="ipts_calib_duration_title">Thời lượng hiệu chuẩn</string>
+    <string name="ipts_calibrate_title">Hiệu chuẩn màn hình cảm ứng</string>
+    <string name="ipts_calibrate_summary">Đo điểm chạm đầu ngón tay và tạo tệp hiệu chuẩn iptsd riêng</string>
+    <string name="ipts_calibrate_no_device">Không có thiết bị hidraw IPTS để hiệu chuẩn</string>
+    <string name="ipts_calibrate_confirm_message">Cảm ứng IPTS sẽ tạm dừng trong %1$d giây để thu thập mẫu.\n\nHãy chạm và vuốt tự nhiên trên màn hình bằng nhiều ngón tay và góc độ khác nhau cho đến khi hết giờ. Cảm ứng sẽ tự hoạt động lại khi xong, và bạn có thể nhấn Giảm âm lượng để dừng sớm.</string>
+    <string name="ipts_calibrate_start">Bắt đầu</string>
+    <string name="ipts_calibrate_finish_now">Hoàn tất ngay</string>
+    <string name="ipts_calibrate_recalibrate">Hiệu chuẩn lại</string>
+    <string name="ipts_calibrate_try_again">Thử lại</string>
+    <string name="ipts_calib_apply">Áp dụng</string>
+    <string name="ipts_calibrate_stopping_runner">Đang tạm dừng dịch vụ cảm ứng IPTS…</string>
+    <string name="ipts_calibrate_sampling_title">Chạm khắp màn hình</string>
+    <string name="ipts_calibrate_sampling_subtitle">Chạm và vuốt tự nhiên bằng nhiều ngón tay và góc độ khác nhau cho đến khi hết giờ.</string>
+    <string name="ipts_calibrate_seconds_remaining">%1$d giây</string>
+    <string name="ipts_calibrate_vol_down_hint">Nhấn Giảm âm lượng để hoàn tất sớm</string>
+    <string name="ipts_calibrate_waiting_touch">Đang chờ tín hiệu chạm…</string>
+    <string name="ipts_calibrate_finishing">Đang lưu mẫu hiệu chuẩn…</string>
+    <string name="ipts_calibrate_restoring_touch">Đang khôi phục dịch vụ cảm ứng IPTS…</string>
+    <string name="ipts_calib_choose_title">Chọn hồ sơ hiệu chuẩn (%1$d mẫu)</string>
+    <string name="ipts_calib_choose_subtitle">Cảm ứng đã được khôi phục. Chọn mức dung sai muốn cộng thêm quanh khoảng tiếp xúc đã đo.</string>
+    <string name="ipts_calib_profile_2mm">Khuyên dùng (đệm 2 mm)\n%1$s</string>
+    <string name="ipts_calib_profile_10mm">Dung sai cao (đệm 10 mm — nếu hay bị sót chạm)\n%1$s</string>
+    <string name="ipts_calib_profile_0mm">Chính xác theo đo (đệm 0 mm)\n%1$s</string>
+    <string name="ipts_calib_applying">Đang áp dụng hiệu chuẩn…</string>
+    <string name="ipts_calib_applied">Đã áp dụng hiệu chuẩn và khởi động lại dịch vụ IPTS</string>
+    <string name="ipts_calib_apply_failed">Không thể áp dụng hiệu chuẩn</string>
+    <string name="ipts_calib_no_samples">Không ghi nhận mẫu chạm nào. Đã khôi phục dịch vụ cảm ứng.</string>
+    <string name="ipts_calib_failed">Hiệu chuẩn thất bại. Đã khôi phục dịch vụ cảm ứng.</string>
+    <string name="ipts_calib_clear_title">Xóa hiệu chuẩn</string>
+    <string name="ipts_calib_clear_summary">Xóa tệp hiệu chuẩn tùy chỉnh và quay lại cấu hình mặc định của thiết bị</string>
+    <string name="ipts_calib_clear_confirm">Xóa tệp hiệu chuẩn IPTS đang cài và khởi động lại iptsd-runner với cấu hình mặc định?</string>
+    <string name="ipts_calib_clearing">Đang xóa hiệu chuẩn…</string>
+    <string name="ipts_calib_cleared">Đã xóa hiệu chuẩn và khởi động lại dịch vụ IPTS</string>
+
     <!-- ========================================================== Phương tiện -->
     <string name="media_intro_title">c2.ffmpeg</string>
     <string name="media_intro_summary">Các tùy chọn này tinh chỉnh bộ giải mã c2.ffmpeg, và đó là bộ giải mã nên dùng trên bản dựng này. Hãy tìm c2.ffmpeg.h264.decoder và các bộ giải mã anh em của nó, chứ đừng tìm OMX.ffmpeg.\n\nc2.ffmpeg phục vụ cả hai phần của việc giải mã. Nó là một bộ giải mã phần mềm, đồng thời cũng có thể dùng VA-API để giao phần nặng cho GPU khi có đường phần cứng, nên đáng để bật tăng tốc phần cứng thay vì mặc định rằng chỉ những bộ giải mã mang tên GPU mới được tăng tốc.</string>

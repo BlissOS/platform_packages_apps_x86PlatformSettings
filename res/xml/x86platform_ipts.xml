@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 BlissLabs
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory
+        android:key="ipts_intro_category"
+        android:title="@string/ipts_intro_title">
+
+        <Preference
+            android:key="ipts_intro"
+            android:summary="@string/ipts_intro_summary"
+            android:persistent="false"
+            android:selectable="false"
+            android:icon="@drawable/ic_info" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ipts_service_category"
+        android:title="@string/ipts_service_title">
+
+        <SwitchPreference
+            android:key="ipts_enabled"
+            android:title="@string/ipts_enabled_title"
+            android:summary="@string/ipts_enabled_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+        <Preference
+            android:key="ipts_status"
+            android:title="@string/ipts_status_title"
+            android:summary="@string/daemon_status_unknown"
+            android:persistent="false"
+            android:selectable="false" />
+
+        <Preference
+            android:key="ipts_driver"
+            android:title="@string/ipts_driver_title"
+            android:persistent="false"
+            android:selectable="false" />
+
+        <Preference
+            android:key="ipts_device"
+            android:title="@string/ipts_device_title"
+            android:persistent="false"
+            android:selectable="false" />
+
+        <Preference
+            android:key="ipts_restart"
+            android:title="@string/ipts_restart_title"
+            android:summary="@string/ipts_restart_summary"
+            android:persistent="false"
+            android:icon="@drawable/ic_reset" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ipts_driver_options_category"
+        android:title="@string/ipts_driver_options_title">
+
+        <SwitchPreference
+            android:key="ipts_reload_resume"
+            android:title="@string/ipts_reload_resume_title"
+            android:summary="@string/ipts_reload_resume_summary"
+            android:defaultValue="false"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ipts_calibration_category"
+        android:title="@string/ipts_calibration_title">
+
+        <Preference
+            android:key="ipts_calib_status"
+            android:title="@string/ipts_calib_status_title"
+            android:persistent="false"
+            android:selectable="false" />
+
+        <ListPreference
+            android:key="ipts_calib_duration"
+            android:title="@string/ipts_calib_duration_title"
+            android:summary="%s"
+            android:entries="@array/ipts_calib_duration_entries"
+            android:entryValues="@array/ipts_calib_duration_values"
+            android:defaultValue="20"
+            android:persistent="false" />
+
+        <Preference
+            android:key="ipts_calibrate"
+            android:title="@string/ipts_calibrate_title"
+            android:summary="@string/ipts_calibrate_summary"
+            android:persistent="false"
+            android:icon="@drawable/ic_touchscreen" />
+
+        <Preference
+            android:key="ipts_calib_clear"
+            android:title="@string/ipts_calib_clear_title"
+            android:summary="@string/ipts_calib_clear_summary"
+            android:persistent="false"
+            android:icon="@drawable/ic_reset" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

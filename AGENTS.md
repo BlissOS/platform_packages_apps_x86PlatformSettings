@@ -9,7 +9,7 @@ Read this before changing the app or its platform counterparts (`external/mesa`,
   (Android 12L, x86/x86_64) and Android-x86 derivatives. It surfaces x86
   platform tunables organized under expandable category hubs:
   - **Graphics** (`GraphicsFragment`) -> **GalliumHUD** (`GalliumHudFragment`)
-  - **Inputs** (`InputsFragment`: Inputctl launcher + pointer toggle)
+  - **Inputs** (`InputsFragment`: Inputctl launcher, conditional `IptsTouchscreenFragment` on Surface builds, and pointer toggle)
   - **Media** (`MediaFragment`) -> **c2.ffmpeg** (`C2FfmpegFragment`) and **c2.android** (`C2AndroidFragment`)
 - Keep the app a thin front end onto platform properties and `Settings.System`.
   Do not add persistent background services to watch foreground apps; do
@@ -142,6 +142,20 @@ Read this before changing the app or its platform counterparts (`external/mesa`,
     `media.c2.prefer_rgb_format` at boot. Keep `persist.vendor.x86.c2_*`
     strictly presence-gated so untouched systems preserve `init.sh`, and write
     `"YUV_420"` explicitly when the user selects YUV so it overrides `init.sh`.
+- **Surface IPTS touchscreen (`IptsCalibrationActivity`)**:
+  - Stopping `iptsd-runner` destroys its virtual `uinput` touchscreen, causing
+    Android to broadcast `CONFIG_TOUCHSCREEN` (`-touch`). Both `MainActivity`
+    and `IptsCalibrationActivity` MUST declare `touchscreen` in
+    `android:configChanges`, and calibration runs in its own full-screen task
+    (`IptsCalibrationActivity`) so dual-pane `Settings` recreating on `-touch`
+    cannot tear down calibration or steal Volume Down key focus.
+  - Configurable calibration duration is persisted in
+    `persist.vendor.x86.iptsd_calib_timeout` and mirrored to
+    `vendor.iptsd.calib.timeout` by `init.x86_platform.rc`. Android init's
+    `ctl.stop` sends `SIGKILL` (bypassing `Calibrate::on_stop()`), so normal
+    completion relies on `iptsd-calibrate`'s own `SIGALRM` timer and early
+    stop signals `SIGTERM` gracefully via `persist.vendor.x86.iptsd_calib_stop`
+    -> `vendor.iptsd.calib.stop` matching `vendor.iptsd.calib.seq`.
 - The aggregate `cpu` counter connects to `mesa_overlay_daemon`
   (`@mesa_overlay_stat`), owned by MesaOverlay. Do not duplicate its init
   service definition; start/stop it via `CpuReader` (`ctl.start` / `ctl.stop`
@@ -167,10 +181,18 @@ Keep property knowledge strictly out of UI fragments:
   `c2.ffmpeg` and `c2.android` properties, and restarts `service media`.
 - `helpers/InputSettings.java` — `Settings.System.FORCE_MOUSE_AS_TOUCH` and
   same-task Inputctl launch intent.
+- `helpers/IptsManager.java` — `iptsd-runner` / `iptsd-calibrate` status,
+  hardware discovery, service control (`ctl_iptsd_prop`), reload-on-resume
+  toggle (written via `persist.vendor.x86.iptsd_reload_resume` and mirrored by
+  `init.x86_platform.rc` to `persist.vendor.iptsd.reload_on_resume` because
+  Treble `compatible_property_only` forbids `coredomain` from setting
+  `vendor_property_type`), `vendor.iptsd.calib.seq` run tracking, and
+  calibration profile math (keeping `/data/vendor/iptsd.d/` strictly in the
+  vendor `iptsd` domain).
 - `helpers/CpuReader.java` — starts, stops, and queries `mesa_overlay_daemon`.
 - `fragments/` — UI wiring only (`X86PlatformMainFragment`, `GraphicsFragment`,
-  `GalliumHudFragment`, `InputsFragment`, `MediaFragment`, `C2FfmpegFragment`,
-  `C2AndroidFragment`).
+  `GalliumHudFragment`, `InputsFragment`, `IptsTouchscreenFragment`,
+  `MediaFragment`, `C2FfmpegFragment`, `C2AndroidFragment`).
 
 ## UI conventions
 

@@ -15,6 +15,7 @@ A system app that brings x86 platform tunables into Android Settings. Made for [
 
 - **Inputs**:
   - Shortcut to open **Inputctl**.
+  - **Surface Touchscreen (IPTS)** (shown on Surface builds with `iptsd-runner`): inspect detected `ipts`/`ithc` kernel driver and `/dev/hidraw*` node, manage and restart `iptsd-runner`, toggle reload-on-resume, and run guided hands-free touch calibration (`iptsd-calibrate`) with automatic profile installation to `/data/vendor/iptsd.d/`.
   - **Force mouse click as touch** (`force_mouse_as_touch`) toggle.
 - **Media -> c2.ffmpeg**: Tune the `c2.ffmpeg` Codec2 decoders (not legacy `OMX.ffmpeg`).
   - Toggle VA-API hardware acceleration, DRM-PRIME zero-copy output, fast decoding, decoder thread count, output pixel format, deinterlacing modes, and FFmpeg log level.

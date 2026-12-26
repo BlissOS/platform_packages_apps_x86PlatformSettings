@@ -151,6 +151,78 @@
     <string name="inputs_force_click_title">Force mouse click as touch</string>
     <string name="inputs_force_click_summary">Report the mouse as a touchscreen, so apps that only listen for touch respond to clicks</string>
 
+    <string name="inputs_touchscreen_title">Touchscreen</string>
+    <string name="menu_ipts_title">Surface Touchscreen (IPTS)</string>
+    <string name="menu_ipts_summary">Manage IPTS/ITHC touch service and run calibration</string>
+    <string name="inputs_ipts_no_hardware">No IPTS/ITHC hardware detected</string>
+    <string name="inputs_ipts_summary_detected">Driver: %1$s · %2$s</string>
+
+    <!-- =========================================================== IPTS -->
+    <string name="ipts_intro_title">IPTS touchscreen</string>
+    <string name="ipts_intro_summary">Microsoft Surface devices using Intel Precise Touch (IPTS or ITHC) rely on the iptsd userspace daemon managed by iptsd-runner to translate raw touch heatmaps into Android touch events.\n\nCalibration measures your finger contact size and aspect ratio to generate a custom config snippet in /data/vendor/iptsd.d/.</string>
+
+    <string name="ipts_service_title">Service and hardware</string>
+    <string name="ipts_enabled_title">Enable IPTS touch service</string>
+    <string name="ipts_enabled_summary">Run iptsd-runner to manage IPTS/ITHC hidraw devices</string>
+    <string name="ipts_status_title">Service status</string>
+    <plurals name="ipts_status_running_devices">
+        <item quantity="one">Running (%1$d device active)</item>
+        <item quantity="other">Running (%1$d devices active)</item>
+    </plurals>
+    <string name="ipts_status_running_waiting">Running (waiting for device)</string>
+    <string name="ipts_driver_title">Kernel driver</string>
+    <string name="ipts_driver_ipts">IPTS (MEI · Surface Pro 4–7)</string>
+    <string name="ipts_driver_ithc">ITHC (PCI · Surface Pro 7+ and newer)</string>
+    <string name="ipts_driver_both">IPTS and ITHC</string>
+    <string name="ipts_driver_none">Not detected</string>
+    <string name="ipts_device_title">Detected hidraw device</string>
+    <string name="ipts_device_none">None</string>
+    <string name="ipts_restart_title">Restart IPTS service</string>
+    <string name="ipts_restart_summary">Restart iptsd-runner and rescan hidraw devices</string>
+    <string name="ipts_restart_done">Restarting iptsd-runner</string>
+    <string name="ipts_service_action_failed">Could not update IPTS service</string>
+
+    <string name="ipts_driver_options_title">Driver options</string>
+    <string name="ipts_reload_resume_title">Reload driver on resume</string>
+    <string name="ipts_reload_resume_summary">Reload the ipts/ithc kernel module after suspend to work around touch stopping after sleep</string>
+
+    <string name="ipts_calibration_title">Calibration</string>
+    <string name="ipts_calib_status_title">Current calibration</string>
+    <string name="ipts_calib_status_preset">Using default device preset</string>
+    <string name="ipts_calib_duration_title">Calibration duration</string>
+    <string name="ipts_calibrate_title">Calibrate touchscreen</string>
+    <string name="ipts_calibrate_summary">Measure fingertip contacts and generate a custom iptsd calibration file</string>
+    <string name="ipts_calibrate_no_device">No IPTS hidraw device available for calibration</string>
+    <string name="ipts_calibrate_confirm_message">IPTS touch input will pause for %1$d seconds while calibration runs.\n\nTouch and drag across the screen naturally with different fingers and angles until the countdown finishes. Touch will automatically resume when done, and you can press Volume Down to finish early.</string>
+    <string name="ipts_calibrate_start">Start</string>
+    <string name="ipts_calibrate_finish_now">Finish now</string>
+    <string name="ipts_calibrate_recalibrate">Recalibrate</string>
+    <string name="ipts_calibrate_try_again">Try again</string>
+    <string name="ipts_calib_apply">Apply</string>
+    <string name="ipts_calibrate_stopping_runner">Pausing IPTS touch service…</string>
+    <string name="ipts_calibrate_sampling_title">Touch across the screen</string>
+    <string name="ipts_calibrate_sampling_subtitle">Touch and drag naturally with different fingers and angles until the timer finishes.</string>
+    <string name="ipts_calibrate_seconds_remaining">%1$d s</string>
+    <string name="ipts_calibrate_vol_down_hint">Press Volume Down to finish early</string>
+    <string name="ipts_calibrate_waiting_touch">Waiting for touch contacts…</string>
+    <string name="ipts_calibrate_finishing">Saving calibration samples…</string>
+    <string name="ipts_calibrate_restoring_touch">Restoring IPTS touch service…</string>
+    <string name="ipts_calib_choose_title">Choose calibration profile (%1$d samples)</string>
+    <string name="ipts_calib_choose_subtitle">Touch input has been restored. Choose how much tolerance to add around your measured contact range.</string>
+    <string name="ipts_calib_profile_2mm">Recommended (2 mm slack)\n%1$s</string>
+    <string name="ipts_calib_profile_10mm">High tolerance (10 mm slack — if touches are missed)\n%1$s</string>
+    <string name="ipts_calib_profile_0mm">Exact measured (0 mm slack)\n%1$s</string>
+    <string name="ipts_calib_applying">Applying calibration…</string>
+    <string name="ipts_calib_applied">Calibration applied and IPTS service restarted</string>
+    <string name="ipts_calib_apply_failed">Failed to apply calibration</string>
+    <string name="ipts_calib_no_samples">No touch samples were recorded. Touch service restored.</string>
+    <string name="ipts_calib_failed">Calibration failed. Touch service restored.</string>
+    <string name="ipts_calib_clear_title">Remove calibration</string>
+    <string name="ipts_calib_clear_summary">Delete custom calibration file and revert to the built-in device preset</string>
+    <string name="ipts_calib_clear_confirm">Remove the installed IPTS calibration file and restart iptsd-runner with the default device preset?</string>
+    <string name="ipts_calib_clearing">Removing calibration…</string>
+    <string name="ipts_calib_cleared">Calibration removed and IPTS service restarted</string>
+
     <!-- =============================================================== Media -->
     <string name="media_intro_title">c2.ffmpeg</string>
     <string name="media_intro_summary">These options tune the c2.ffmpeg decoders, which are the codecs to use on this build. Look for c2.ffmpeg.h264.decoder and its siblings, not OMX.ffmpeg.\n\nc2.ffmpeg covers both halves of decoding. It is a software decoder, and it can also use VA-API to hand the heavy work to the GPU when a hardware path is available, so it is worth enabling hardware acceleration rather than assuming the codecs named after the GPU are the only accelerated ones.</string>
