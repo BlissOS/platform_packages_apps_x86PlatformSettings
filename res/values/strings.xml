@@ -34,6 +34,9 @@
     <string name="graphics_overlays_title">Performance overlays</string>
     <string name="menu_gallium_hud_title">GalliumHUD</string>
     <string name="menu_gallium_hud_summary">Live OpenGL ES performance overlay built into Mesa</string>
+    <string name="graphics_driver_config_title">Driver configuration</string>
+    <string name="menu_driconf_title">DRIConf</string>
+    <string name="menu_driconf_summary">Per-app Mesa OpenGL and Vulkan overrides and GPU spoofing</string>
 
     <string name="media_codecs_title">Codecs</string>
     <string name="menu_c2_ffmpeg_title">c2.ffmpeg</string>
@@ -140,6 +143,80 @@
     <string name="hud_reset_title">Reset GalliumHUD?</string>
     <string name="hud_reset_message">This clears the GALLIUM_HUD options, target app selection, and restores default values.</string>
     <string name="hud_reset_done">GalliumHUD options reset</string>
+
+    <!-- =========================================================== DRIConf -->
+    <string name="driconf_intro_title">DRIConf (drirc)</string>
+    <string name="driconf_intro_summary">Mesa reads per-app OpenGL and Vulkan configuration from /data/misc/mesa/drirc, overriding built-in defaults. Use this to spoof mobile GPU vendor/renderer names for games with GPU whitelists or apply per-app Mesa driver workarounds.\n\nForce stop and relaunch an app after changing its rules.</string>
+
+    <string name="driconf_apps_title">Configured apps</string>
+    <string name="driconf_add_app_title">Add app</string>
+    <string name="driconf_add_app_summary">Pick an installed app or enter a custom package name</string>
+    <string name="driconf_loading_apps">Loading installed apps…</string>
+    <string name="driconf_app_search_hint">Search apps or package name</string>
+    <string name="driconf_show_system_apps">Show system apps</string>
+    <string name="driconf_custom_package">Custom package…</string>
+    <string name="driconf_custom_package_hint">e.g. com.example.game</string>
+    <string name="driconf_invalid_package">Enter a valid package or executable name</string>
+    <string name="driconf_global_rule_title">Global (all apps)</string>
+    <string name="driconf_global_rule_info">Options under this rule apply to every OpenGL and Vulkan app without a more specific override.</string>
+    <plurals name="driconf_option_count">
+        <item quantity="one">%1$d option</item>
+        <item quantity="other">%1$d options</item>
+    </plurals>
+
+    <string name="driconf_manage_title">Backup and reset</string>
+    <string name="driconf_import_title">Import drirc</string>
+    <string name="driconf_import_summary">Load rules from an external drirc XML file</string>
+    <string name="driconf_export_title">Export drirc</string>
+    <string name="driconf_export_summary">Save /data/misc/mesa/drirc to a file</string>
+    <string name="driconf_export_empty">No DRIConf rules to export</string>
+    <string name="driconf_export_done">DRIConf exported</string>
+    <string name="driconf_export_failed">Failed to export DRIConf</string>
+    <string name="driconf_import_invalid">Selected file is not a valid Mesa drirc XML file</string>
+    <string name="driconf_import_empty">Imported file contains no DRIConf rules</string>
+    <string name="driconf_import_mode_title">Import DRIConf</string>
+    <string name="driconf_import_mode_message">You already have configured DRIConf rules. Merge the imported rules with your existing ones or replace them?</string>
+    <string name="driconf_import_merge">Merge</string>
+    <string name="driconf_import_replace">Replace</string>
+    <string name="driconf_import_done">DRIConf imported</string>
+    <string name="driconf_reset_title">Reset all rules</string>
+    <string name="driconf_reset_summary">Delete /data/misc/mesa/drirc and revert all apps to Mesa defaults</string>
+    <string name="driconf_reset_confirm_title">Reset all DRIConf rules?</string>
+    <string name="driconf_reset_confirm_message">This deletes /data/misc/mesa/drirc and removes all per-app GPU spoofing and driver overrides.</string>
+    <string name="driconf_reset_done">All DRIConf rules cleared</string>
+    <string name="driconf_save_failed">Failed to write /data/misc/mesa/drirc</string>
+
+    <string name="driconf_app_target_title">Application</string>
+    <string name="driconf_app_info_summary">Package: %1$s\nChanges take effect the next time this app starts.</string>
+    <string name="driconf_apply_preset_title">Apply GPU spoof preset</string>
+    <string name="driconf_apply_preset_summary">Fill OpenGL and Vulkan vendor/device options with a popular mobile GPU</string>
+    <string name="driconf_preset_applied">Applied %1$s preset</string>
+
+    <string name="driconf_options_title">Options</string>
+    <string name="driconf_add_option_title">Add option</string>
+    <string name="driconf_add_option_summary">Pick a GPU spoof or Mesa option from the dropdown, or write a custom one</string>
+    <string name="driconf_edit_option_title">Edit option</string>
+    <string name="driconf_option_name_label">Option</string>
+    <string name="driconf_custom_option">Custom option…</string>
+    <string name="driconf_custom_name_hint">e.g. force_gl_renderer</string>
+    <string name="driconf_custom_option_hint">Enter any upstream Mesa driconf option name supported by your driver.</string>
+    <string name="driconf_preset_value_label">Preset value</string>
+    <string name="driconf_custom_value">Custom value</string>
+    <string name="driconf_option_value_label">Value</string>
+    <string name="driconf_option_value_hint">Enter value</string>
+    <string name="driconf_invalid_option_name">Option name may only contain letters, digits, _ or -</string>
+    <string name="driconf_empty_option_value">Value cannot be empty</string>
+    <string name="driconf_save">Save</string>
+    <string name="driconf_delete">Delete</string>
+
+    <string name="driconf_app_actions_title">Actions</string>
+    <string name="driconf_remove_app_title">Remove app rules</string>
+    <string name="driconf_remove_app_summary">Delete all DRIConf options for this app</string>
+    <string name="driconf_remove_app_confirm">Remove all DRIConf options for %1$s?</string>
+    <string name="driconf_remove_global_title">Remove global rules</string>
+    <string name="driconf_remove_global_summary">Delete all global options under &lt;device&gt;</string>
+    <string name="driconf_remove_global_confirm">Remove all global DRIConf options?</string>
+    <string name="driconf_app_removed">DRIConf rules removed</string>
 
     <!-- ============================================================== Inputs -->
     <string name="inputs_devices_title">Input devices</string>

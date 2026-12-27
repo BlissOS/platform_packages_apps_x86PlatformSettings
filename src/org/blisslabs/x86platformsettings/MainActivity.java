@@ -27,6 +27,8 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import org.blisslabs.x86platformsettings.fragments.C2AndroidFragment;
 import org.blisslabs.x86platformsettings.fragments.C2FfmpegFragment;
+import org.blisslabs.x86platformsettings.fragments.DriConfAppFragment;
+import org.blisslabs.x86platformsettings.fragments.DriConfFragment;
 import org.blisslabs.x86platformsettings.fragments.GalliumHudFragment;
 import org.blisslabs.x86platformsettings.fragments.GraphicsFragment;
 import org.blisslabs.x86platformsettings.fragments.InputsFragment;
@@ -99,6 +101,10 @@ public class MainActivity extends FragmentActivity
             actionBar.setTitle(R.string.menu_graphics_title);
         } else if (current instanceof GalliumHudFragment) {
             actionBar.setTitle(R.string.menu_gallium_hud_title);
+        } else if (current instanceof DriConfFragment) {
+            actionBar.setTitle(R.string.menu_driconf_title);
+        } else if (current instanceof DriConfAppFragment) {
+            actionBar.setTitle(((DriConfAppFragment) current).getActionBarTitle());
         } else if (current instanceof InputsFragment) {
             actionBar.setTitle(R.string.menu_inputs_title);
         } else if (current instanceof IptsTouchscreenFragment) {

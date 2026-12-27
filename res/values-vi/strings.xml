@@ -34,6 +34,9 @@
     <string name="graphics_overlays_title">Lớp phủ hiệu năng</string>
     <string name="menu_gallium_hud_title">GalliumHUD</string>
     <string name="menu_gallium_hud_summary">Lớp phủ hiệu năng OpenGL ES tích hợp sẵn trong Mesa</string>
+    <string name="graphics_driver_config_title">Cấu hình driver</string>
+    <string name="menu_driconf_title">DRIConf</string>
+    <string name="menu_driconf_summary">Ghi đè OpenGL/Vulkan theo từng ứng dụng và giả lập GPU</string>
 
     <string name="media_codecs_title">Bộ giải mã</string>
     <string name="menu_c2_ffmpeg_title">c2.ffmpeg</string>
@@ -138,6 +141,79 @@
     <string name="hud_reset_title">Đặt lại GalliumHUD?</string>
     <string name="hud_reset_message">Thao tác này xóa các tùy chọn GALLIUM_HUD, danh sách ứng dụng mục tiêu và khôi phục giá trị mặc định.</string>
     <string name="hud_reset_done">Đã đặt lại tùy chọn GalliumHUD</string>
+
+    <!-- =========================================================== DRIConf -->
+    <string name="driconf_intro_title">DRIConf (drirc)</string>
+    <string name="driconf_intro_summary">Mesa đọc cấu hình OpenGL và Vulkan theo từng ứng dụng từ /data/misc/mesa/drirc, ghi đè mặc định tích hợp. Dùng mục này để giả lập tên hãng/GPU di động cho các game có danh sách trắng GPU hoặc áp dụng tùy chỉnh driver Mesa riêng.\n\nHãy ép dừng rồi mở lại ứng dụng sau khi đổi cấu hình.</string>
+
+    <string name="driconf_apps_title">Ứng dụng đã cấu hình</string>
+    <string name="driconf_add_app_title">Thêm ứng dụng</string>
+    <string name="driconf_add_app_summary">Chọn ứng dụng đã cài hoặc nhập tên gói tùy chỉnh</string>
+    <string name="driconf_loading_apps">Đang tải danh sách ứng dụng…</string>
+    <string name="driconf_app_search_hint">Tìm ứng dụng hoặc tên gói</string>
+    <string name="driconf_show_system_apps">Hiện ứng dụng hệ thống</string>
+    <string name="driconf_custom_package">Tên gói tùy chỉnh…</string>
+    <string name="driconf_custom_package_hint">vd. com.example.game</string>
+    <string name="driconf_invalid_package">Nhập tên gói hoặc tên tiến trình hợp lệ</string>
+    <string name="driconf_global_rule_title">Toàn cục (mọi ứng dụng)</string>
+    <string name="driconf_global_rule_info">Các tùy chọn trong mục này áp dụng cho mọi ứng dụng OpenGL và Vulkan không có quy tắc riêng.</string>
+    <plurals name="driconf_option_count">
+        <item quantity="other">%1$d tùy chọn</item>
+    </plurals>
+
+    <string name="driconf_manage_title">Sao lưu và đặt lại</string>
+    <string name="driconf_import_title">Nhập drirc</string>
+    <string name="driconf_import_summary">Nạp quy tắc từ tệp XML drirc bên ngoài</string>
+    <string name="driconf_export_title">Xuất drirc</string>
+    <string name="driconf_export_summary">Lưu /data/misc/mesa/drirc ra tệp</string>
+    <string name="driconf_export_empty">Chưa có quy tắc DRIConf nào để xuất</string>
+    <string name="driconf_export_done">Đã xuất DRIConf</string>
+    <string name="driconf_export_failed">Không thể xuất DRIConf</string>
+    <string name="driconf_import_invalid">Tệp đã chọn không phải tệp XML drirc Mesa hợp lệ</string>
+    <string name="driconf_import_empty">Tệp nhập vào không chứa quy tắc DRIConf nào</string>
+    <string name="driconf_import_mode_title">Nhập DRIConf</string>
+    <string name="driconf_import_mode_message">Bạn đã có sẵn quy tắc DRIConf. Gộp quy tắc mới vào danh sách hiện tại hay thay thế toàn bộ?</string>
+    <string name="driconf_import_merge">Gộp</string>
+    <string name="driconf_import_replace">Thay thế</string>
+    <string name="driconf_import_done">Đã nhập DRIConf</string>
+    <string name="driconf_reset_title">Xóa tất cả quy tắc</string>
+    <string name="driconf_reset_summary">Xóa /data/misc/mesa/drirc và đưa mọi ứng dụng về mặc định Mesa</string>
+    <string name="driconf_reset_confirm_title">Xóa tất cả quy tắc DRIConf?</string>
+    <string name="driconf_reset_confirm_message">Thao tác này xóa /data/misc/mesa/drirc và gỡ toàn bộ giả lập GPU cũng như ghi đè driver theo ứng dụng.</string>
+    <string name="driconf_reset_done">Đã xóa toàn bộ quy tắc DRIConf</string>
+    <string name="driconf_save_failed">Không thể ghi /data/misc/mesa/drirc</string>
+
+    <string name="driconf_app_target_title">Ứng dụng</string>
+    <string name="driconf_app_info_summary">Gói: %1$s\nThay đổi có hiệu lực ở lần khởi chạy tiếp theo của ứng dụng này.</string>
+    <string name="driconf_apply_preset_title">Áp dụng mẫu giả lập GPU</string>
+    <string name="driconf_apply_preset_summary">Điền sẵn tùy chọn hãng/GPU OpenGL và Vulkan theo các GPU di động phổ biến</string>
+    <string name="driconf_preset_applied">Đã áp dụng mẫu %1$s</string>
+
+    <string name="driconf_options_title">Tùy chọn</string>
+    <string name="driconf_add_option_title">Thêm tùy chọn</string>
+    <string name="driconf_add_option_summary">Chọn tùy chọn giả lập GPU hoặc Mesa từ danh sách, hoặc nhập tùy chỉnh</string>
+    <string name="driconf_edit_option_title">Chỉnh sửa tùy chọn</string>
+    <string name="driconf_option_name_label">Tùy chọn</string>
+    <string name="driconf_custom_option">Tùy chọn tùy chỉnh…</string>
+    <string name="driconf_custom_name_hint">vd. force_gl_renderer</string>
+    <string name="driconf_custom_option_hint">Nhập bất kỳ tên tùy chọn driconf Mesa nào được driver hỗ trợ.</string>
+    <string name="driconf_preset_value_label">Giá trị mẫu</string>
+    <string name="driconf_custom_value">Giá trị tùy chỉnh</string>
+    <string name="driconf_option_value_label">Giá trị</string>
+    <string name="driconf_option_value_hint">Nhập giá trị</string>
+    <string name="driconf_invalid_option_name">Tên tùy chọn chỉ được chứa chữ cái, chữ số, _ hoặc -</string>
+    <string name="driconf_empty_option_value">Giá trị không được để trống</string>
+    <string name="driconf_save">Lưu</string>
+    <string name="driconf_delete">Xóa</string>
+
+    <string name="driconf_app_actions_title">Thao tác</string>
+    <string name="driconf_remove_app_title">Xóa quy tắc ứng dụng</string>
+    <string name="driconf_remove_app_summary">Xóa toàn bộ tùy chọn DRIConf của ứng dụng này</string>
+    <string name="driconf_remove_app_confirm">Xóa tất cả tùy chọn DRIConf cho %1$s?</string>
+    <string name="driconf_remove_global_title">Xóa quy tắc toàn cục</string>
+    <string name="driconf_remove_global_summary">Xóa toàn bộ tùy chọn toàn cục dưới &lt;device&gt;</string>
+    <string name="driconf_remove_global_confirm">Xóa toàn bộ tùy chọn DRIConf toàn cục?</string>
+    <string name="driconf_app_removed">Đã xóa quy tắc DRIConf</string>
 
     <!-- =========================================================== Đầu vào -->
     <string name="inputs_devices_title">Thiết bị đầu vào</string>

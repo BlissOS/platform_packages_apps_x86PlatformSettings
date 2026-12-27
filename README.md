@@ -9,6 +9,9 @@ A system app that brings x86 platform tunables into Android Settings. Made for [
   - Pick metrics (FPS, frame time, CPU load, thread busy, samples, primitives, device name) and switch between **stacked graphs**, **single merged graph**, or **compact text only** layouts.
   - Customize update period, opacity, text scale, rotation, and optional pane position/size.
   - Control and monitor `mesa_overlay_daemon` directly (shared with MesaOverlay for aggregate CPU load).
+- **Graphics -> DRIConf**: Manage per-app Mesa OpenGL and Vulkan overrides in a single `/data/misc/mesa/drirc` file.
+  - Pick installed apps (or custom package names), apply one-tap mobile GPU spoofing presets (Qualcomm Adreno, ARM Immortalis/Mali, Samsung Xclipse, NVIDIA Tegra, PowerVR), or edit individual `driconf` options with dropdown presets and custom values (`force_gl_vendor`, `force_gl_renderer`, `force_glsl_version`, `force_vk_vendor`, `force_vk_devicename`, and custom Mesa options).
+  - Import and export standard Mesa `drirc` XML files.
 
 > [!NOTE]
 > For Vulkan games, use [Mesa Overlay](https://github.com/BlissOS/platform_packages_apps_MesaOverlay) under Developer options.

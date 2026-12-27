@@ -31,4 +31,18 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="graphics_driver_config_category"
+        android:title="@string/graphics_driver_config_title">
+
+        <Preference
+            android:key="menu_driconf"
+            android:title="@string/menu_driconf_title"
+            android:summary="@string/menu_driconf_summary"
+            android:icon="@drawable/ic_mesa_logo"
+            android:persistent="false"
+            app:fragment="org.blisslabs.x86platformsettings.fragments.DriConfFragment" />
+
+    </PreferenceCategory>
+
 </PreferenceScreen>

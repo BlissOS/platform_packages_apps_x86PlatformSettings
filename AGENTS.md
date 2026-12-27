@@ -8,7 +8,7 @@ Read this before changing the app or its platform counterparts (`external/mesa`,
 - **x86 Platform Settings** is a privileged Android system app for BlissOS 15
   (Android 12L, x86/x86_64) and Android-x86 derivatives. It surfaces x86
   platform tunables organized under expandable category hubs:
-  - **Graphics** (`GraphicsFragment`) -> **GalliumHUD** (`GalliumHudFragment`)
+  - **Graphics** (`GraphicsFragment`) -> **GalliumHUD** (`GalliumHudFragment`) and **DRIConf** (`DriConfFragment` -> `DriConfAppFragment`)
   - **Inputs** (`InputsFragment`: Inputctl launcher, conditional `IptsTouchscreenFragment` on Surface builds, and pointer toggle)
   - **Media** (`MediaFragment`) -> **c2.ffmpeg** (`C2FfmpegFragment`) and **c2.android** (`C2AndroidFragment`)
 - Keep the app a thin front end onto platform properties and `Settings.System`.
@@ -142,6 +142,18 @@ Read this before changing the app or its platform counterparts (`external/mesa`,
     `media.c2.prefer_rgb_format` at boot. Keep `persist.vendor.x86.c2_*`
     strictly presence-gated so untouched systems preserve `init.sh`, and write
     `"YUV_420"` explicitly when the user selects YUV so it overrides `init.sh`.
+- **DRIConf (`/data/misc/mesa/drirc`)**:
+  - `external/mesa/src/util/xmlconfig.c` resolves `/proc/self/cmdline` fresh
+    per call on Android (matching `<pkg>` and `<pkg>:<subprocess>`) because
+    Bionic's `getprogname()` returns `"app_process64"` for Zygote-forked apps.
+  - Precedence on Android is `/vendor/etc/drirc` -> `/data/vendor/drirc.d/` ->
+    `/data/misc/mesa/drirc` (highest priority). Storing the user file under
+    `/data/misc/mesa` with `mesa_drirc_file` (`core_data_file_type`) lets
+    `system_app` write it atomically (`0644`) while `appdomain -isolated_app`,
+    `bootanim`, `surfaceflinger`, and `system_server` read it cleanly under
+    Treble SELinux.
+  - `force_vk_vendor` is wired across `anv`, `hasvk`, `radv`, `nvk`, `venus`,
+    and `lavapipe` alongside `force_vk_devicename`.
 - **Surface IPTS touchscreen (`IptsCalibrationActivity`)**:
   - Stopping `iptsd-runner` destroys its virtual `uinput` touchscreen, causing
     Android to broadcast `CONFIG_TOUCHSCREEN` (`-touch`). Both `MainActivity`
@@ -177,6 +189,10 @@ Keep property knowledge strictly out of UI fragments:
 - `helpers/HudConfig.java` — builds `GALLIUM_HUD` (`split`/`merged`/`simple`),
   stores target apps in device-protected `SharedPreferences`, and publishes
   `GALLIUM_HUD_APP` + `GALLIUM_HUD` + scalar Mesa options.
+- `helpers/DriConfManager.java` & `helpers/DriConfPresets.java` — single-file
+  `/data/misc/mesa/drirc` XML serializer/parser, atomic `0644` writer,
+  import/export support, and curated mobile GPU spoof presets + upstream Mesa
+  `driconf` option specs.
 - `helpers/MediaConfig.java` — resolves effective display values, mirrors
   `c2.ffmpeg` and `c2.android` properties, and restarts `service media`.
 - `helpers/InputSettings.java` — `Settings.System.FORCE_MOUSE_AS_TOUCH` and
@@ -191,8 +207,9 @@ Keep property knowledge strictly out of UI fragments:
   vendor `iptsd` domain).
 - `helpers/CpuReader.java` — starts, stops, and queries `mesa_overlay_daemon`.
 - `fragments/` — UI wiring only (`X86PlatformMainFragment`, `GraphicsFragment`,
-  `GalliumHudFragment`, `InputsFragment`, `IptsTouchscreenFragment`,
-  `MediaFragment`, `C2FfmpegFragment`, `C2AndroidFragment`).
+  `GalliumHudFragment`, `DriConfFragment`, `DriConfAppFragment`,
+  `InputsFragment`, `IptsTouchscreenFragment`, `MediaFragment`,
+  `C2FfmpegFragment`, `C2AndroidFragment`).
 
 ## UI conventions
 

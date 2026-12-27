@@ -25,6 +25,9 @@
 #
 # BootReceiver replays HudConfig.apply(context) and MediaConfig.apply() at boot.
 
+on post-fs-data
+    mkdir /data/misc/mesa 0755 system system
+
 on property:persist.vendor.x86.ff_threads=*
     setprop vendor.ffmpeg-codec2.threads ${persist.vendor.x86.ff_threads}
 
